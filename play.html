@@ -288,12 +288,12 @@ button .fr b{width:auto;display:block;color:inherit}.fr b{font-weight:700}
 .maLink:hover{border-color:var(--acc)}
 .maI{flex:1;min-width:0;width:100%;font:inherit;font-size:22px;color:var(--fg);background:var(--bg);border:2px solid var(--ln);border-radius:10px;padding:10px 12px}
 .maI:focus-visible{border-color:var(--acc);outline:none}
-.maI.need,#maClass.need{border-color:#ef4444}
+.maI.need,#maClass.need,#maYear.need{border-color:#ef4444}
 optgroup{font-style:normal;font-weight:700}
 
-.maWho select{flex:0 0 38%;min-width:0;width:auto}
+.maWho select{flex:1 1 0;min-width:0;width:auto}
 .maWho .maI{flex:1}
-@media(max-width:700px){.maWho{flex-wrap:wrap}.maWho select{flex:1 1 100%}}
+@media(max-width:700px){.maWho{flex-wrap:wrap}.maWho select{flex:1 1 40%}}
 </style></head><body>
 <div id="wrap"><canvas id="c" width="960" height="540"></canvas><div id="brkw">15 seconds until mid-game break</div><div id="ov"></div><div id="st"></div><div id="btns"><span id="qb" style="display:none"></span><button id="csb">Change settings</button><button id="stb">Stats</button></div></div>
 <script>
@@ -430,7 +430,13 @@ const MA={
  idRows(){
   if(TEACHER)return '';
   const p=who();
-  return `<div class="row maWho"><label>Name</label><input id="maName" class="maI" maxlength="30" placeholder="First name and last initial" autocomplete="off" spellcheck="false" value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="MA.nameIn(this)"><select id="maClass" autocomplete="off" onchange="MA.setClass(this.value);chk()"><option value="p">Class\u2026</option>${CLASS_GROUPS.map(([g,cs])=>`<optgroup label="${g}">${cs.map(c=>`<option value="${c}">${c}</option>`).join('')}</optgroup>`).join('')}</select></div>`},
+  return `<div class="row maWho"><label>Name</label><input id="maName" class="maI" maxlength="30" placeholder="First name and last initial" autocomplete="off" spellcheck="false" value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="MA.nameIn(this)"></div><div class="row maWho"><label>Class</label><select id="maYear" autocomplete="off" onchange="MA.pickYear(this.value)"><option value="p">Year level\u2026</option>${CLASS_GROUPS.map(([g])=>`<option value="${g.replace('Year ','')}">${g}</option>`).join('')}</select><select id="maClass" autocomplete="off" disabled onchange="MA.setClass(this.value);chk()"><option value="p">Choose year first</option></select></div>`},
+ pickYear(y,keepCls){
+  const c=document.getElementById('maClass');if(!c)return;
+  const g=CLASS_GROUPS.find(([n])=>n==='Year '+y);
+  if(!g){c.innerHTML='<option value="p">Choose year first</option>';c.disabled=true;c.value='p';MA.setClass('p');chk();return}
+  c.innerHTML='<option value="p">Choose your class\u2026</option>'+g[1].map(x=>`<option value="${x}">${x}</option>`).join('');c.disabled=false;
+  c.value=keepCls&&g[1].includes(keepCls)?keepCls:'p';MA.setClass(c.value);chk()},
  rows(){
   if(TEACHER)return `<div class="row"><label>Year level</label><select id="lv" autocomplete="off" onchange="fillSt();chk()">${lvOpts}</select></div>`;
   return `<div class="row" style="display:none"><select id="lv" autocomplete="off">${lvOpts}</select></div>`},
@@ -438,13 +444,13 @@ const MA={
  nameOk:()=>{const e=document.getElementById('maName');return !!(e&&cleanName(e.value).trim().length>=2)},
  setClass(c){const e=document.getElementById('lv');if(e)e.value=c&&c!=='p'?String(yearOf(c)):'p'},
  needUI(show){if(TEACHER)return;const n=document.getElementById('maName'),c=document.getElementById('maClass');
-  if(n)n.classList.toggle('need',show&&!MA.nameOk());if(c)c.classList.toggle('need',show&&c.value==='p')},
+  if(n)n.classList.toggle('need',show&&!MA.nameOk());const yy=document.getElementById('maYear');if(yy)yy.classList.toggle('need',show&&yy.value==='p');if(c)c.classList.toggle('need',show&&c.value==='p')},
  commit(){if(TEACHER)return;const n=document.getElementById('maName'),c=document.getElementById('maClass');if(!n||!c)return;
   const nm=cleanName(n.value).trim(),old=who();
   if(old.name&&(old.name!==nm||old.cls!==c.value))flush();   /* send the last person's work before switching */
   keep({name:nm,cls:c.value})},
  menuInit(){
-  if(!TEACHER){const p=who(),c=document.getElementById('maClass');if(c&&p.cls){c.value=p.cls;if(c.value!==p.cls)c.value='p'}MA.setClass(c?c.value:'p');return}
+  if(!TEACHER){const p=who(),c=document.getElementById('maClass'),yy=document.getElementById('maYear');if(c&&yy&&p.cls&&yearOf(p.cls)){yy.value=String(yearOf(p.cls));MA.pickYear(yy.value,p.cls)}MA.setClass(c?c.value:'p');return}
   const hide=id=>{const e=document.getElementById(id);if(e){const r=e.closest('.row');if(r)r.style.display='none'}};
   if(C.tmode==='maths'){['gs','sd','wl'].forEach(hide);const m=document.querySelector('.mR');if(m)m.style.display='none';const tg=document.querySelector('.card.menu p.tag');if(tg){tg.textContent='Maths practice: no games';const ip=tg.nextElementSibling;if(ip&&ip.tagName==='P')ip.textContent='Choose a year level, strand and topic, then answer a set of questions.'}
    const go=document.getElementById('go');if(go){const pt=go.querySelector('.pt');if(pt)pt.textContent='START';const s=go.querySelector('small');if(s)s.textContent='(Enter)'}}
