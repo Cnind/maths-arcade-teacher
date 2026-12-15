@@ -414,7 +414,7 @@ function saveCSV(rows,name){ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'"
 /* ================= topic graphs & report ================= */
 let AN={rows:[],picked:new Set(),per:'all',cls:'all',yr:YEAR,topics:[],tick:{}};
 const pad=n=>String(n).padStart(2,'0'), ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const splitKey=k=>{ const i=k.indexOf(' > '); return i<0?['Other',k]:[k.slice(0,i),k.slice(i+3)]; };
+const splitKey=k=>{ let i=k.indexOf(' › '); if(i<0) i=k.indexOf(' > '); return i<0?['Other',k]:[k.slice(0,i),k.slice(i+3)]; };
 function anOpen(){
   $('anYr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('anYr').value=YEAR;
   $('anLvl').innerHTML=lvlOpts(); $('anLvl').value=$('lvl').value;
