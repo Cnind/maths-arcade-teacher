@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maths Arcade – Class results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d0f2b;--bg2:#25104a;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);
+  --txt:#f4f2ff;--mut:#b8b2d9;--gold:#ffd23f;--green:#2bd97c;--red:#ff5470;--pink:#ff4fa3;--cyan:#29d3ff}
+*{box-sizing:border-box}
+html{background:#14102e}
+body{margin:0;min-height:100vh;font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--txt);
+  background:radial-gradient(1200px 600px at 10% -10%,#3b1d7a 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0e4a6e 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none!important}
+.btn{background:linear-gradient(180deg,#7b5cff,#5a3be0);padding:10px 18px;border-radius:14px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #3a2399}
+.btn:hover{filter:brightness(1.12)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2399}
+.btn.green{background:linear-gradient(180deg,#4cf09a,#17b863);color:#04331a;box-shadow:0 4px 0 #0c7a40}
+.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.btn.red{background:linear-gradient(180deg,#ff7088,#e0334f);color:#fff;box-shadow:0 4px 0 #8e1a2d}
+.btn:disabled{filter:grayscale(.8) brightness(.7);cursor:wait}
+.mut{color:var(--mut)} .neg{color:var(--red)} .pos{color:var(--green)}
+.logo{font-size:clamp(40px,7vw,72px);font-weight:700;letter-spacing:2px;line-height:.9;text-align:center;
+  background:linear-gradient(90deg,var(--gold),#ff8a3d,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+#lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;width:min(460px,92vw)}
+.box h2{margin:0 0 6px}
+.box input{width:100%;margin:16px 0 6px;padding:12px 14px;font-size:20px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+#err{min-height:24px}
+.back{color:var(--cyan);font-size:15px}
+#res{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .logo{font-size:34px;text-align:left}
+.top h1{margin:0;font-size:26px;flex:1}
+.top .btns{display:flex;gap:8px;flex-wrap:wrap}
+.top .btn{font-size:15px;padding:8px 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile small{color:var(--mut);font-size:14px} .tile b{display:block;font-size:26px;margin-top:2px}
+.tile em{font-style:normal;font-size:13px;color:var(--mut);display:block;margin-top:-2px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters #q,.filters select{padding:9px 12px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.filters #q{flex:1;min-width:180px}
+.filters select option,.filters select optgroup{background:#25104a;color:var(--txt)}
+.filters #cls{border-color:var(--gold);font-weight:600}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#2a1a55;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer;user-select:none}
+th:hover{color:var(--txt)} th.on{color:var(--gold)}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:none}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:rgba(255,255,255,.05)}
+.rank{color:var(--mut);width:40px}
+.bar{display:inline-block;width:54px;height:8px;border-radius:5px;background:rgba(255,255,255,.12);vertical-align:middle;margin-left:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar.mid i{background:#ffb703} .bar.low i{background:var(--red)}
+.empty{padding:28px;text-align:center}
+.note{margin-top:12px;font-size:14px}
+tbody tr.sel{background:rgba(255,84,112,.28);animation:pulse 1.1s ease-in-out infinite}
+tbody tr.sel:hover{background:rgba(255,84,112,.38)}
+@keyframes pulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,84,112,.95)}50%{box-shadow:inset 0 0 0 2px rgba(255,84,112,.25)}}
+@media(prefers-reduced-motion:reduce){tbody tr.sel{animation:none;box-shadow:inset 0 0 0 2px var(--red)}}
+tr.hid td{opacity:.55} tr.hid.sel td{opacity:1}
+tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-shadow:inset 5px 0 0 #ff9a3c} tbody tr.idle td{color:#ffd9b0}
+.tag{font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin-left:6px;color:var(--mut);font-weight:400}
+.tag.idle{background:rgba(255,154,60,.22);border-color:#ff9a3c;color:#ffc58a;font-weight:600}
+.cls{display:inline-block;background:rgba(41,211,255,.15);border:1px solid rgba(41,211,255,.5);color:#bdeeff;border-radius:8px;padding:1px 8px;font-size:14px}
+.chk{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;background:#ff9a3c;vertical-align:-1px;margin-right:4px}
+#selBar{color:#ff8da0;font-weight:600}
+.eye{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:14px}
+.eye:hover{background:rgba(255,255,255,.22)}
+.ov{position:fixed;inset:0;background:rgba(5,3,20,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov .box{background:#2a1a55;box-shadow:0 20px 60px rgba(0,0,0,.6);width:min(560px,96vw);max-height:92vh;overflow:auto}
+.ov .names{margin:10px 0 14px;max-height:120px;overflow:auto;font-weight:600}
+.choice{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 16px;font-size:17px}
+.choice small{display:block;font-weight:400;font-size:14px;margin-top:3px;opacity:.9}
+.tut h2{margin:0 0 4px}
+.tut ol{margin:12px 0 4px;padding:0;list-style:none;display:grid;gap:10px;counter-reset:t}
+.tut li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.35}
+.tut li::before{content:counter(t);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2a00;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tut b{color:#fff} .tut .not{color:#ff8da0;font-weight:700}
+.ov .box.wide{width:min(720px,96vw)}
+.dt{width:100%;margin-top:10px;font-size:15px}
+.dt td,.dt th{padding:6px 8px;cursor:default;position:static;background:none}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.sc div{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mut)}
+.sc b{display:block;font-size:20px;color:var(--txt)}
+@media(max-width:600px){.top .logo{display:none}.top h1{font-size:22px}}
+@media print{body{background:#fff;color:#000}.btns,.filters,.note,.eye{display:none}tbody tr.sel{animation:none;background:none;box-shadow:none}.wrap,.tile{border-color:#ccc;background:none}th{background:#eee;color:#000}.logo{display:none}.cls{border-color:#999;color:#000;background:none}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="logo">MATHS<br>ARCADE</div>
+  <div class="box">
+    <h2>📊 Class results</h2>
+    <div class="mut">Type the teacher code to see how each class is going: maths correct, streaks, topics, game scores and time played. Pick your class from the Class drop-down to see just your students.</div>
+    <input id="code" type="password" placeholder="Teacher code" maxlength="30" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')unlock()">
+    <div id="err" class="neg"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+      <button id="go" class="btn green" style="flex:1" onclick="unlock()">▶ Show results</button>
+    </div>
+    <div style="margin-top:14px;text-align:center"><a class="back" href="./">⬅ Back to the teacher page</a> &nbsp;·&nbsp; <a class="back" id="stuLink1" href="#">👩‍🎓 Student page</a></div>
+  </div>
+</div>
+
+<div id="res" class="hidden">
+  <div class="top">
+    <div class="logo">MATHS ARCADE</div>
+    <h1>📊 Class results</h1>
+    <div class="btns">
+      <button class="btn ghost" id="refreshBtn" onclick="refresh()">🔄 Refresh</button>
+      <button class="btn red" id="removeBtn" onclick="removeAsk()" title="Click one or more students first">🗑️ Remove</button>
+      <a class="btn ghost" href="./" style="text-decoration:none;color:inherit;display:inline-block" title="Back to the teacher page">🏠 Home</a>
+      <a class="btn ghost" id="stuLink2" href="#" style="text-decoration:none;color:inherit;display:inline-block" title="The page your students see">👩‍🎓 Student page</a>
+      <button class="btn ghost" onclick="downloadCSV()">⬇️ Download spreadsheet</button>
+      <button class="btn ghost" onclick="window.print()">🖨️ Print</button>
+      <button class="btn ghost" onclick="tutShow()" title="A quick guide to this page">❓ How to use</button>
+      <button class="btn ghost" onclick="lockPage()">🔒 Lock</button>
+    </div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="filters">
+    <select id="cls" onchange="draw()" title="Show one class"></select>
+    <input id="q" placeholder="🔎 Search for a student's name" oninput="draw()">
+    <select id="when" onchange="draw()" title="Only show students who played recently">
+      <option value="0">Played any time</option>
+      <option value="today">Played today</option>
+      <option value="7">Played in the last 7 days</option>
+      <option value="30">Played in the last 30 days</option>
+    </select>
+    <label class="chk hidden" id="hidWrap" title="Students you removed from the results"><input type="checkbox" id="showHid" onchange="draw()"> <span id="hidTxt"></span></label>
+    <span class="mut" id="count"></span>
+    <span id="selBar"></span>
+  </div>
+  <div class="wrap"><table>
+    <thead><tr id="head"></tr></thead>
+    <tbody id="body"></tbody>
+  </table></div>
+  <div class="note mut">Students appear here once they have answered a question or played a game on the student page with their name and class. Click a column heading to sort. Click a student to select them for 🗑️ Remove, or press 🔍 to see their topics. <span class="key"></span><b style="color:#ffc58a">Orange</b> = hasn't played for 2 weeks or more. Updated <span id="stamp"></span>.</div>
+</div>
+
+<div id="ov" class="ov hidden" onclick="if(event.target===this)closeAsk()"><div class="box" id="ovBox"></div></div>
+
+<script>
+const CLOUD_URL='https://moftyrfbtfbgaacdlnva.supabase.co';
+const CLOUD_KEY='sb_publishable_9m0M7q1wKwLsL9Xkf3ouKw_tg19KwLa';
+const STUDENT_URL='https://cnind.github.io/maths-arcade/';
+const CLASS_GROUPS=[['Year 7',11,'7Math'],['Year 8',12,'8Math'],['Year 9',12,'9Math'],['Year 10',11,'10Math'],['Year 11',8,'11Math'],['Year 12',6,'12Math']]
+  .map(([g,n,p])=>[g,Array.from({length:n},(_,i)=>p+(i+1))]);
+CLASS_GROUPS[4][1].push('11Math Flexi'); CLASS_GROUPS[5][1].push('12Flexi');
+const CLASS_ORDER=[].concat(...CLASS_GROUPS.map(g=>g[1]));
+const GAMES=[['snake','🐍','Snake'],['tetris','🧱','Tetris'],['pacman','👻','Pac-Man'],['flappy','🐦','Flappy Bird'],['invaders','👾','Space Invaders'],['mario','🍄','Mario'],['sonic','💨','Sonic']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CODE=null, ROWS=[], SORT={k:'nameKey',dir:1}, SEL=new Set();
+['stuLink1','stuLink2'].forEach(i=>$(i).href=STUDENT_URL);
+
+async function rpc(fn,args){
+  const h={'Content-Type':'application/json',apikey:CLOUD_KEY};
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),20000);
+  try{ const r=await fetch(CLOUD_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args),signal:ctl.signal});
+    if(r.status===404) return {status:'not_set_up'};
+    if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+function waitMsg(ms){ const s=Math.ceil((ms||30000)/1000); return `Too many wrong tries. Wait ${s>=60?Math.ceil(s/60)+' minute'+(s>=120?'s':''):s+' seconds'} and try again.`; }
+const keyOf=x=>x.class+'|'+x.key;
+function prep(x){ const n=+x.n||0, ok=+x.ok||0, games=x.games||{};
+  let gp=0; GAMES.forEach(g=>{ if(games[g[0]]) gp+=+games[g[0]].plays||0; });
+  return {...x, ok, n, pct:n?ok/n:null, nameKey:String(x.name||'').toLowerCase(), clsN:CLASS_ORDER.indexOf(x.class), hidden:!!x.hidden, gp, mins:Math.round((+x.secs||0)/60), uid:keyOf(x)}; }
+async function fetchRows(code){
+  let r; try{ r=await rpc('ma_teacher_results',{p_teacher:code}); }
+  catch(e){ return 'Could not reach the internet. Check the connection and try again.'; }
+  if(r.status==='ok'){ ROWS=(r.rows||[]).map(prep); const keys=new Set(ROWS.map(x=>x.uid)); SEL=new Set([...SEL].filter(k=>keys.has(k))); return null; }
+  if(r.status==='wrong_teacher') return 'That code is not right.';
+  if(r.status==='locked') return waitMsg(r.wait);
+  if(r.status==='not_set_up') return 'The results are not switched on yet (the Supabase tables are missing).';
+  if(r.status==='no_teacher') return 'No teacher code has been set up in Supabase yet.';
+  return 'Something went wrong. Try again.';
+}
+async function unlock(){
+  const code=$('code').value.trim(); if(!code){ $('err').textContent='Type the teacher code.'; return; }
+  $('go').disabled=true; $('err').innerHTML='<span class="mut">Checking…</span>';
+  const e=await fetchRows(code); $('go').disabled=false;
+  if(e){ $('err').textContent=e; $('code').select(); return; }
+  CODE=code; $('code').value=''; $('err').textContent='';
+  try{ sessionStorage.setItem('ma_code',code); }catch(_){}
+  $('lock').classList.add('hidden'); $('res').classList.remove('hidden'); buildClassMenu(); draw();
+  if(!tutSeen()) tutShow();
+}
+async function refresh(){
+  if(!CODE) return lockPage(); const b=$('refreshBtn'); b.disabled=true; b.textContent='⏳ Loading…';
+  const e=await fetchRows(CODE); b.disabled=false; b.textContent='🔄 Refresh';
+  if(e){ $('count').innerHTML='<span class="neg">⚠️ '+esc(e)+'</span>'; return; } draw();
+}
+function lockPage(){ CODE=null; ROWS=[]; SEL.clear(); closeAsk(); $('body').innerHTML=''; $('res').classList.add('hidden'); $('lock').classList.remove('hidden'); $('code').focus(); }
+let idleT; function idle(){ clearTimeout(idleT); idleT=setTimeout(()=>{ if(CODE) lockPage(); },30*60*1000); }
+['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev,idle,{passive:true})); idle();
+
+/* class drop-down: every class is always there, with how many students it has */
+function buildClassMenu(){
+  const cur=$('cls').value||'all', cnt={}; ROWS.filter(x=>!x.hidden).forEach(x=>cnt[x.class]=(cnt[x.class]||0)+1);
+  const unknown=[...new Set(ROWS.map(x=>x.class))].filter(c=>!CLASS_ORDER.includes(c));
+  $('cls').innerHTML='<option value="all">All classes ('+ROWS.filter(x=>!x.hidden).length+')</option>'+
+    CLASS_GROUPS.map(([g,cs])=>`<optgroup label="${g}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}${cnt[c]?' ('+cnt[c]+')':''}</option>`).join('')}</optgroup>`).join('')+
+    (unknown.length?`<optgroup label="Other">${unknown.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'');
+  $('cls').value=[...$('cls').options].some(o=>o.value===cur)?cur:'all';
+}
+const fmtMins=m=>m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min';
+const gameCell=x=>{ const g=x.games||{}; const parts=GAMES.filter(a=>g[a[0]]).map(a=>`<span title="${a[2]}: ${g[a[0]].plays} play${g[a[0]].plays==1?'':'s'}">${a[1]} ${(+g[a[0]].best||0).toLocaleString('en-AU')}</span>`); return parts.length?parts.join(' &nbsp; '):'<span class="mut">none yet</span>'; };
+const IDLE_DAYS=14;
+const isIdle=x=>!!x.last&&Date.now()-x.last>=IDLE_DAYS*864e5;
+function when(ms){ if(!ms) return '–'; const d=new Date(ms), now=new Date(); const t=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+  if(d.toDateString()===now.toDateString()) return 'Today '+t; const y=new Date(now); y.setDate(y.getDate()-1); if(d.toDateString()===y.toDateString()) return 'Yesterday '+t;
+  return d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'}); }
+const barCls=p=>p<.5?'low':p<.75?'mid':'';
+const COLS=[
+  {k:'rank',l:'#',cls:'rank',nosort:true},
+  {k:'nameKey',l:'Student',f:x=>`<b>${esc(x.name)}</b>${x.hidden?'<span class="tag">🙈 hidden</span>':''}${isIdle(x)?'<span class="tag idle" title="Hasn\'t played for 2 weeks or more">💤 2+ weeks</span>':''}`},
+  {k:'clsN',l:'Class',f:x=>`<span class="cls">${esc(x.class)}</span>`},
+  {k:'pct',l:'Maths correct',f:x=>x.n?`${x.ok} / ${x.n} <span class="bar ${barCls(x.pct)}"><i style="width:${Math.round(x.pct*100)}%"></i></span> ${Math.round(x.pct*100)}%`:'<span class="mut">none yet</span>'},
+  {k:'n',l:'Questions',cls:'num',f:x=>x.n||'–'},
+  {k:'bestStreak',l:'Best streak',cls:'num',f:x=>x.bestStreak?'🔥 '+x.bestStreak:'–'},
+  {k:'gp',l:'Games played',cls:'num',f:x=>x.gp||'–'},
+  {k:'bestScoreSum',l:'Best game scores',nosort:true,f:gameCell},
+  {k:'mins',l:'Time played',cls:'num',f:x=>x.secs?fmtMins(x.mins||1):'–'},
+  {k:'last',l:'Last played',f:x=>when(x.last)},
+  {k:'eye',l:'',nosort:true,f:x=>`<button class="eye" onclick="event.stopPropagation();detail('${esc(x.uid).replace(/'/g,'&#39;')}')" title="See this student's topics">🔍</button>`}
+];
+function sortBy(k){ if(SORT.k===k) SORT.dir*=-1; else SORT={k,dir:(k==='nameKey'||k==='clsN')?1:-1}; draw(); }
+function shown(){
+  const q=$('q').value.trim().toLowerCase(), w=$('when').value, c=$('cls').value; let from=0;
+  if(w==='today'){ const d=new Date(); d.setHours(0,0,0,0); from=d.getTime(); } else if(+w) from=Date.now()-(+w)*864e5;
+  const sh=$('showHid').checked;
+  const list=ROWS.filter(x=>(sh||!x.hidden)&&(c==='all'||x.class===c)&&(!q||x.nameKey.includes(q))&&(!from||(x.last||0)>=from));
+  const k=SORT.k, d=SORT.dir;
+  list.sort((a,b)=>{ const A=a[k], B=b[k]; if(A==null&&B==null) return a.nameKey.localeCompare(b.nameKey); if(A==null) return 1; if(B==null) return -1;
+    return (typeof A==='string'?A.localeCompare(B):A-B)*d || a.nameKey.localeCompare(b.nameKey); });
+  return list;
+}
+function draw(){
+  const hiddenN=ROWS.filter(x=>x.hidden).length; $('hidWrap').classList.toggle('hidden',!hiddenN); $('hidTxt').textContent=`Show hidden students (${hiddenN})`;
+  const list=shown(), withMaths=list.filter(x=>x.n);
+  const totQ=list.reduce((s,x)=>s+x.n,0), totOk=list.reduce((s,x)=>s+x.ok,0), secs=list.reduce((s,x)=>s+(+x.secs||0),0);
+  const best=list.reduce((b,x)=>(x.bestStreak||0)>((b&&b.bestStreak)||0)?x:b,null);
+  const tdy=new Date(); tdy.setHours(0,0,0,0); const activeToday=list.filter(x=>(x.last||0)>=tdy.getTime()).length;
+  const cn=$('cls').value==='all'?'All classes':$('cls').value;
+  $('tiles').innerHTML=[
+    ['👥 Students',list.length,cn],
+    ['🧮 Questions answered',totQ.toLocaleString('en-AU'),''],
+    ['✅ Maths correct',totQ?Math.round(100*totOk/totQ)+'%':'–',withMaths.length+' student'+(withMaths.length==1?'':'s')+' with maths'],
+    ['🔥 Best streak',best&&best.bestStreak?best.bestStreak:'–',best&&best.bestStreak?esc(best.name):''],
+    ['⏱️ Time played',secs?fmtMins(Math.round(secs/60)):'–',''],
+    ['📅 Played today',activeToday,'']
+  ].map(([a,b,c])=>`<div class="tile"><small>${a}</small><b>${b}</b>${c?`<em>${c}</em>`:''}</div>`).join('');
+  $('head').innerHTML=COLS.map(c=>`<th class="${c.cls||''}${SORT.k===c.k?' on':''}" ${c.nosort?'':`onclick="sortBy('${c.k}')"`}>${c.l}${SORT.k===c.k?(SORT.dir>0?' ▲':' ▼'):''}</th>`).join('');
+  $('body').innerHTML=list.length?list.map((x,i)=>`<tr class="${SEL.has(x.uid)?'sel':''}${x.hidden?' hid':''}${isIdle(x)?' idle':''}" onclick="toggleSel(this,${i})">${COLS.map(c=>`<td class="${c.cls||''}">${c.k==='rank'?i+1:c.f(x)}</td>`).join('')}</tr>`).join('')
+    :`<tr><td colspan="${COLS.length}" class="empty mut">${ROWS.length?'No students match.':'No students yet. They appear once they play on the student page.'}</td></tr>`;
+  window._shown=list; $('count').textContent=list.length+' student'+(list.length==1?'':'s'); selBar();
+  $('stamp').textContent=new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+}
+function toggleSel(tr,i){ const x=window._shown[i]; if(!x) return; if(SEL.has(x.uid)){SEL.delete(x.uid);tr.classList.remove('sel')}else{SEL.add(x.uid);tr.classList.add('sel')} selBar(); }
+function selBar(){ $('selBar').textContent=SEL.size?`${SEL.size} selected`:''; $('removeBtn').title=SEL.size?`Remove ${SEL.size} selected`:'Click one or more students first'; }
+
+/* ---------- pop-ups ---------- */
+function openBox(h,wide){ $('ovBox').className='box'+(wide?' wide':''); $('ovBox').innerHTML=h; $('ov').classList.remove('hidden'); }
+function closeAsk(){ $('ov').classList.add('hidden'); $('ovBox').innerHTML=''; }
+function removeAsk(){
+  const picked=ROWS.filter(x=>SEL.has(x.uid));
+  if(!picked.length){ openBox(`<h2>🗑️ Remove students</h2><p>Click one or more students in the list first, then press <b>🗑️ Remove</b>.</p><button class="btn" onclick="closeAsk()">OK</button>`); return; }
+  const allHidden=picked.every(x=>x.hidden);
+  openBox(`<h2>🗑️ Remove ${picked.length} student${picked.length>1?'s':''}?</h2><div class="names">${picked.map(x=>esc(x.name)+' <span class="mut">('+esc(x.class)+')</span>').join(', ')}</div>
+   ${allHidden?`<button class="btn green choice" onclick="doRemove('show')">👁️ Show on the results again</button>`:`<button class="btn red choice" onclick="doRemove('hide')">🙈 Remove from results<small>Hides them from this page. Their scores are kept and you can show them again with "Show hidden students".</small></button>`}
+   <button class="btn red choice" onclick="doRemove('delete')">🗑️ Delete permanently<small>Erases their results from the database. It cannot be undone.</small></button>
+   <button class="btn ghost choice" onclick="closeAsk()">Cancel</button>`);
+}
+async function doRemove(mode){
+  const picked=ROWS.filter(x=>SEL.has(x.uid)).map(x=>({class:x.class,key:x.key}));
+  $('ovBox').innerHTML='<p class="mut">Working…</p>';
+  let r; try{ r=await rpc('ma_teacher_remove',{p_teacher:CODE,p_keys:picked,p_mode:mode}); }catch(e){ openBox(`<p class="neg">Could not reach the internet.</p><button class="btn" onclick="closeAsk()">OK</button>`); return; }
+  if(!r||r.status!=='ok'){ openBox(`<p class="neg">That did not work (${esc(r&&r.status)}).</p><button class="btn" onclick="closeAsk()">OK</button>`); return; }
+  SEL.clear(); closeAsk(); await refresh(); buildClassMenu(); draw();
+}
+async function detail(uid){
+  const x=ROWS.find(r=>r.uid===uid); if(!x) return;
+  openBox(`<h2>${esc(x.name)} <span class="cls">${esc(x.class)}</span></h2><p class="mut">Loading topics…</p>`,true);
+  let r; try{ r=await rpc('ma_teacher_detail',{p_teacher:CODE,p_class:x.class,p_key:x.key}); }catch(e){ r=null; }
+  if(!r||r.status!=='ok'){ openBox(`<h2>${esc(x.name)}</h2><p class="neg">Could not load this student's topics.</p><button class="btn" onclick="closeAsk()">Close</button>`); return; }
+  const t=Object.entries(r.topics||{}).map(([k,v])=>({k,ok:v[0],n:v[1],p:v[1]?v[0]/v[1]:0})).sort((a,b)=>b.n-a.n);
+  const g=x.games||{};
+  openBox(`<h2>${esc(x.name)} <span class="cls">${esc(x.class)}</span></h2>
+   <div class="sc"><div>Maths correct<b>${x.n?Math.round(100*x.pct)+'%':'–'}</b>${x.ok} of ${x.n}</div><div>Best streak<b>${x.bestStreak?'🔥 '+x.bestStreak:'–'}</b></div><div>Time played<b>${x.secs?fmtMins(x.mins||1):'–'}</b>${x.sessions||0} visit${x.sessions==1?'':'s'}</div></div>
+   <h3 style="margin:16px 0 0">Maths by topic</h3>
+   ${t.length?`<table class="dt"><thead><tr><th>Topic</th><th class="num">Correct</th><th>%</th></tr></thead><tbody>${t.map(o=>`<tr><td style="white-space:normal">${esc(o.k)}</td><td class="num">${o.ok} / ${o.n}</td><td>${Math.round(o.p*100)}% <span class="bar ${barCls(o.p)}"><i style="width:${Math.round(o.p*100)}%"></i></span></td></tr>`).join('')}</tbody></table>`:'<p class="mut">No maths answered yet.</p>'}
+   <h3 style="margin:16px 0 0">Games</h3>
+   <div class="sc">${GAMES.filter(a=>g[a[0]]).map(a=>`<div>${a[1]} ${a[2]}<b>${(+g[a[0]].best||0).toLocaleString('en-AU')}</b>${g[a[0]].plays} play${g[a[0]].plays==1?'':'s'}</div>`).join('')||'<div>No games yet</div>'}</div>
+   <div style="margin-top:16px"><button class="btn" onclick="closeAsk()">Close</button></div>`,true);
+}
+function downloadCSV(){
+  const list=shown(), head=['Student','Class','Maths correct','Questions','Percent','Best streak','Games played',...GAMES.map(g=>g[2]+' best'),'Minutes played','Last played'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=list.map(x=>[x.name,x.class,x.ok,x.n,x.n?Math.round(100*x.pct):'',x.bestStreak||0,x.gp,...GAMES.map(g=>(x.games&&x.games[g[0]])?x.games[g[0]].best:''),x.mins,x.last?new Date(x.last).toISOString().slice(0,16).replace('T',' '):'']);
+  const csv='﻿'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); const c=$('cls').value;
+  a.download='Maths_Arcade_results_'+(c==='all'?'all_classes':c.replace(/\s+/g,'_'))+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+const tutSeen=()=>{ try{ return localStorage.getItem('ma_tut')==='1'; }catch(e){ return true; } };
+function tutShow(){ try{ localStorage.setItem('ma_tut','1'); }catch(e){}
+  openBox(`<div class="tut"><h2>❓ How to use this page</h2><ol>
+   <li><span>Use the <b>Class</b> drop-down at the top to see <b>just your class</b>. Choose <b>All classes</b> to see everyone.</span></li>
+   <li><span><b>Maths correct</b> shows how many questions each student got right first time. Press <b>🔍</b> to see their results <b>topic by topic</b>.</span></li>
+   <li><span>Click a column heading to <b>sort</b>. Use the search box to find a student by name.</span></li>
+   <li><span>To take names off the list: <b>click the students' names</b>, press <b>🗑️ Remove</b>, then choose <b>Remove from results</b> (the scores are kept).</span></li>
+   <li><span>Use <b>⬇️ Download spreadsheet</b> to save the class you are looking at, or <b>🖨️ Print</b>.</span></li>
+   <li><span>Students show up once they play with their <b>name and class</b>. If a student picked the wrong class, ask them to play again with the right one and remove the old name.</span></li>
+   <li><span>The page <b>locks itself</b> after 30 minutes. Press <b>🔒 Lock</b> when you walk away.</span></li></ol>
+   <button class="btn green" onclick="closeAsk()" style="width:100%;margin-top:12px">Got it</button></div>`,true); }
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeAsk(); });
+</script>
+</body>
+</html>

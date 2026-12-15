@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maths Arcade – Teacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d0f2b;--bg2:#25104a;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--txt:#f4f2ff;--mut:#b8b2d9;
+  --gold:#ffd23f;--green:#2bd97c;--red:#ff5470;--pink:#ff4fa3;--cyan:#29d3ff}
+*{box-sizing:border-box}
+html{background:#14102e;overflow-x:hidden}
+html,body{margin:0;min-height:100%}
+body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--txt);
+  background:radial-gradient(1200px 600px at 10% -10%,#3b1d7a 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0e4a6e 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+input{font-family:inherit}
+.hidden{display:none!important}
+.btn{background:linear-gradient(180deg,#7b5cff,#5a3be0);padding:10px 18px;border-radius:14px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #3a2399,0 8px 20px rgba(0,0,0,.3);transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2399}
+.btn.gold{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2500;box-shadow:0 4px 0 #b37400,0 8px 20px rgba(0,0,0,.3)}
+.btn.green{background:linear-gradient(180deg,#4cf09a,#17b863);color:#04331a;box-shadow:0 4px 0 #0c7a40,0 8px 20px rgba(0,0,0,.3)}
+.btn.pink{background:linear-gradient(180deg,#ff7ac0,#e0338a);box-shadow:0 4px 0 #8f1c5a,0 8px 20px rgba(0,0,0,.3)}
+.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.btn.big{font-size:22px;padding:14px 28px;border-radius:18px}
+#startScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden;padding:16px 0}
+.logo{font-size:clamp(34px,min(6vw,7.5vh),76px);font-weight:700;letter-spacing:2px;line-height:.9;text-align:center;
+  background:linear-gradient(90deg,var(--gold),#ff8a3d,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:logoPulse 3s ease-in-out infinite;z-index:2}
+@keyframes logoPulse{50%{transform:scale(1.04) rotate(-1deg)}}
+.tagline{font-size:clamp(15px,2.4vh,20px);color:var(--mut);margin:6px 0 clamp(8px,2vh,18px);text-align:center;z-index:2}
+.startBox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vh,24px) 24px;width:min(480px,92vw);backdrop-filter:blur(8px);z-index:2}
+.startBox h3{margin:0 0 clamp(6px,1.2vh,12px)}
+.startBox input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt);font-size:18px;margin:8px 0}
+.tItem{margin:0 0 clamp(8px,1.4vh,14px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line)}
+.tItem:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tItem .btn{display:block;width:100%;text-align:center;text-decoration:none;margin-bottom:6px;padding-top:clamp(8px,1.4vh,14px);padding-bottom:clamp(8px,1.4vh,14px)}
+.tItem .mut{font-size:clamp(13px,1.9vh,14px);line-height:1.35}
+.mut{color:var(--mut)} .neg{color:var(--red)}
+.floaty{position:absolute;font-size:40px;opacity:.25;animation:floaty 12s linear infinite;z-index:0}
+@keyframes floaty{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.modeBtn small{display:block;font-weight:400;font-size:14px;margin-top:2px;opacity:.9}
+</style>
+</head>
+<body>
+<div id="startScreen">
+  <div id="floaties"></div>
+  <div class="logo">MATHS<br>ARCADE</div>
+  <div class="tagline">Answer 🧮 · Unlock 🎮 · Level up 🏆</div>
+
+  <div class="startBox" id="teacherHome">
+    <h3>🎓 Teacher</h3>
+    <div class="tItem"><button class="btn big" onclick="MAGuide.open(true)">📖 Instructions</button>
+      <div class="mut">Show these to the class <b>before they start playing</b>, so everyone knows how the arcade works.</div></div>
+    <div class="tItem"><button class="btn green big" onclick="showLogin()">🎓 Teacher login</button>
+      <div class="mut">Type the teacher code, then choose to play <b>maths only</b>, <b>games only</b> or <b>both</b>. Teacher play is never saved.</div></div>
+    <div class="tItem"><a class="btn gold big" href="results.html">📊 See class results</a>
+      <div class="mut">Type the teacher code to <b>track your students' progress</b>. Use the <b>Class</b> drop-down to see just your class.</div></div>
+    <a class="btn ghost" id="stuLink" href="#" style="display:block;width:100%;margin-top:clamp(8px,1.6vh,14px);text-align:center;text-decoration:none;color:inherit" title="See the page your students see">👩‍🎓 Go to the student page</a>
+  </div>
+
+  <div class="startBox hidden" id="loginBox">
+    <h3>🎓 Teacher login</h3>
+    <div class="mut">Type the teacher code to choose how you want to play.</div>
+    <input id="tCode" type="password" placeholder="Teacher code" maxlength="30" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')teacherLogin()">
+    <div id="tErr" class="neg" style="min-height:22px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn green" id="tGo" style="flex:1" onclick="teacherLogin()">▶ Enter</button>
+      <button class="btn ghost" onclick="showHome()">Back</button>
+    </div>
+  </div>
+
+  <div class="startBox hidden" id="modeBox">
+    <h3>🎓 How do you want to play?</h3>
+    <div class="tItem"><button class="btn big modeBtn" onclick="go('maths')">📐 Maths only<small>Questions on any topic, no games</small></button></div>
+    <div class="tItem"><button class="btn pink big modeBtn" onclick="go('games')">🎮 Games only<small>All 7 games, no maths questions</small></button></div>
+    <div class="tItem"><button class="btn gold big modeBtn" onclick="go('both')">🎮 + 📐 Games and maths<small>Just like the students play</small></button></div>
+    <button class="btn ghost" style="width:100%;margin-top:6px" onclick="showHome()">Back</button>
+  </div>
+</div>
+
+<script src="guide.js"></script>
+<script>
+const CLOUD_URL='https://moftyrfbtfbgaacdlnva.supabase.co';
+const CLOUD_KEY='sb_publishable_9m0M7q1wKwLsL9Xkf3ouKw_tg19KwLa';
+const STUDENT_URL='https://cnind.github.io/maths-arcade/';
+const $=id=>document.getElementById(id);
+$('stuLink').href=STUDENT_URL;
+$('floaties').innerHTML=['➕','➖','✖️','➗','🧮','📐','🎮','👾','🐍','🍄','🧱','🏆'].map((e,i)=>`<div class="floaty" style="left:${(i*8.3+3)%100}%;animation-delay:-${i*1.1}s;animation-duration:${10+i%5*2}s">${e}</div>`).join('');
+const show=id=>['teacherHome','loginBox','modeBox'].forEach(b=>$(b).classList.toggle('hidden',b!==id));
+function showHome(){ show('teacherHome'); }
+function showLogin(){ let ok=false; try{ ok=!!sessionStorage.getItem('ma_code'); }catch(e){} if(ok){ show('modeBox'); return; } show('loginBox'); $('tCode').value=''; $('tErr').textContent=''; $('tCode').focus(); }
+async function teacherLogin(){
+  const code=$('tCode').value.trim(); if(!code){ $('tErr').textContent='Type the teacher code.'; return; }
+  $('tGo').disabled=true; $('tErr').innerHTML='<span class="mut">Checking…</span>';
+  try{
+    const r=await fetch(CLOUD_URL+'/rest/v1/rpc/ma_teacher_check',{method:'POST',headers:{'Content-Type':'application/json',apikey:CLOUD_KEY},body:JSON.stringify({p_teacher:code})});
+    const j=await r.json();
+    if(j.status==='ok'){ try{ sessionStorage.setItem('ma_code',code); }catch(e){} $('tCode').value=''; $('tErr').textContent=''; show('modeBox'); }
+    else if(j.status==='wrong_teacher'){ $('tErr').textContent='That code is not right.'; $('tCode').select(); }
+    else if(j.status==='locked'){ const s=Math.ceil((j.wait||30000)/1000); $('tErr').textContent=`Too many wrong tries. Wait ${s>=60?Math.ceil(s/60)+' minute'+(s>=120?'s':''):s+' seconds'} and try again.`; }
+    else $('tErr').textContent='Something went wrong. Try again.';
+  }catch(e){ $('tErr').textContent='Could not reach the internet. Check the connection and try again.'; }
+  $('tGo').disabled=false;
+}
+function go(mode){ try{ sessionStorage.setItem('ma_tmode',mode); }catch(e){} location.href='play.html'; }
+</script>
+</body>
+</html>
