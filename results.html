@@ -49,6 +49,7 @@ button{cursor:pointer;border:none}
 select option,select optgroup{background:#25104a;color:var(--txt)}
 .filters #cls{border-color:var(--gold);font-weight:600}
 .filters #yr{border-color:var(--cyan);font-weight:600}
+.filters #lvl{border-color:var(--pink);font-weight:600}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -163,13 +164,13 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
 
 <div id="res" class="hidden">
   <div class="top">
+    <a class="btn ghost" href="./" style="text-decoration:none;color:inherit;display:inline-block" title="Back to the teacher page">🏠 Home</a>
     <div class="logo">MATHS ARCADE</div>
     <h1>📊 Class results</h1>
     <div class="btns">
       <button class="btn gold" onclick="anOpen()" title="Graphs and a printable table for the topics you choose">📈 Topic graphs &amp; report</button>
       <button class="btn ghost" id="refreshBtn" onclick="refresh()">🔄 Refresh</button>
       <button class="btn red" id="removeBtn" onclick="removeAsk()" title="Click one or more students first">🗑️ Remove</button>
-      <a class="btn ghost" href="./" style="text-decoration:none;color:inherit;display:inline-block" title="Back to the teacher page">🏠 Home</a>
       <a class="btn ghost" id="stuLink2" href="#" style="text-decoration:none;color:inherit;display:inline-block" title="The page your students see">👩‍🎓 Student page</a>
       <button class="btn ghost" onclick="downloadCSV()">⬇️ Download spreadsheet</button>
       <button class="btn ghost" onclick="window.print()">🖨️ Print</button>
@@ -180,6 +181,7 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
   <div class="tiles" id="tiles"></div>
   <div class="filters">
     <select id="yr" onchange="onYear()" title="Year the students played in"></select>
+    <select id="lvl" onchange="onLvl()" title="Pick a year level first, then a class"></select>
     <select id="cls" onchange="draw()" title="Show one class"></select>
     <input id="q" placeholder="🔎 Search for a student's name" oninput="draw()">
     <select id="when" onchange="draw()" title="Only show students who played recently">
@@ -208,8 +210,9 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
     <button class="btn ghost" onclick="anClose()">✖ Close</button>
   </div>
   <div class="anctl">
+    <label>Year<select id="anYr" onchange="anYrChg()"></select></label>
+    <label>Year level<select id="anLvl" onchange="anLvlChg()"></select></label>
     <label>Class<select id="anCls" onchange="anLoad()"></select></label>
-    <label>Year<select id="anYr" onchange="anLoad()"></select></label>
     <label>Results from<select id="anPer" onchange="anLoad()">
       <option value="today">Today only</option>
       <option value="7">The last 7 days</option>
@@ -283,17 +286,29 @@ let idleT; function idle(){ clearTimeout(idleT); idleT=setTimeout(()=>{ if(CODE)
 ['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev,idle,{passive:true})); idle();
 
 /* year drop-down: 2026, 2027, 2028 (starts on 2027) */
-function buildYearMenu(){ $('yr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('yr').value=YEAR; }
+const LEVELS=CLASS_GROUPS.map(g=>g[0]);
+const lvlOpts=()=>'<option value="all">All year levels</option>'+LEVELS.map(l=>`<option value="${l}">${l}</option>`).join('');
+const levelOf=c=>{ const g=CLASS_GROUPS.find(g=>g[1].includes(c)); return g?g[0]:'Other'; };
+function buildYearMenu(){ $('yr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('yr').value=YEAR; $('lvl').innerHTML=lvlOpts(); $('lvl').value='all'; }
 function onYear(){ YEAR=+$('yr').value; buildClassMenu(); draw(); }
+function onLvl(){ buildClassMenu(true); draw(); }
 const inYear=x=>x.yr===YEAR;
 
 /* class drop-down: every class is always there, with how many students it has this year */
-function buildClassMenu(){
-  const cur=$('cls').value||'all', cnt={}; const vis=ROWS.filter(x=>!x.hidden&&inYear(x)); vis.forEach(x=>cnt[x.class]=(cnt[x.class]||0)+1);
-  const unknown=[...new Set(ROWS.map(x=>x.class))].filter(c=>!CLASS_ORDER.includes(c));
-  $('cls').innerHTML='<option value="all">All classes ('+vis.length+')</option>'+
-    CLASS_GROUPS.map(([g,cs])=>`<optgroup label="${g}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}${cnt[c]?' ('+cnt[c]+')':''}</option>`).join('')}</optgroup>`).join('')+
-    (unknown.length?`<optgroup label="Other">${unknown.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'');
+/* class drop-down: only the classes in the chosen year level, with how many students each has this year */
+function classOptions(level,cur,yr,rows){
+  const cnt={}; const vis=rows.filter(x=>!x.hidden&&x.yr===yr&&(level==='all'||levelOf(x.class)===level)); vis.forEach(x=>cnt[x.class]=(cnt[x.class]||0)+1);
+  const unknown=[...new Set(rows.map(x=>x.class))].filter(c=>!CLASS_ORDER.includes(c));
+  const groups=CLASS_GROUPS.filter(([g])=>level==='all'||g===level);
+  const opt=c=>`<option value="${esc(c)}">${esc(c)}${cnt[c]?' ('+cnt[c]+')':''}</option>`;
+  let h='<option value="all">'+(level==='all'?'All classes':'All '+level+' classes')+' ('+vis.length+')</option>'+
+    (level==='all'?groups.map(([g,cs])=>`<optgroup label="${g}">${cs.map(opt).join('')}</optgroup>`).join(''):groups.map(([g,cs])=>cs.map(opt).join('')).join(''))+
+    (level==='all'&&unknown.length?`<optgroup label="Other">${unknown.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'');
+  return h;
+}
+function buildClassMenu(reset){
+  const cur=reset?'all':($('cls').value||'all');
+  $('cls').innerHTML=classOptions($('lvl').value||'all',cur,YEAR,ROWS);
   $('cls').value=[...$('cls').options].some(o=>o.value===cur)?cur:'all';
 }
 const fmtMins=m=>m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min';
@@ -321,20 +336,20 @@ function sortBy(k){ if(SORT.k===k) SORT.dir*=-1; else SORT={k,dir:(k==='nameKey'
 function shown(){
   const q=$('q').value.trim().toLowerCase(), w=$('when').value, c=$('cls').value; let from=0;
   if(w==='today'){ const d=new Date(); d.setHours(0,0,0,0); from=d.getTime(); } else if(+w) from=Date.now()-(+w)*864e5;
-  const sh=$('showHid').checked;
-  const list=ROWS.filter(x=>inYear(x)&&(sh||!x.hidden)&&(c==='all'||x.class===c)&&(!q||x.nameKey.includes(q))&&(!from||(x.last||0)>=from));
+  const sh=$('showHid').checked, lv=$('lvl').value;
+  const list=ROWS.filter(x=>inYear(x)&&(sh||!x.hidden)&&(lv==='all'||levelOf(x.class)===lv)&&(c==='all'||x.class===c)&&(!q||x.nameKey.includes(q))&&(!from||(x.last||0)>=from));
   const k=SORT.k, d=SORT.dir;
   list.sort((a,b)=>{ const A=a[k], B=b[k]; if(A==null&&B==null) return a.nameKey.localeCompare(b.nameKey); if(A==null) return 1; if(B==null) return -1;
     return (typeof A==='string'?A.localeCompare(B):A-B)*d || a.nameKey.localeCompare(b.nameKey); });
   return list;
 }
 function draw(){
-  const hiddenN=ROWS.filter(x=>x.hidden&&inYear(x)).length; $('hidWrap').classList.toggle('hidden',!hiddenN); $('hidTxt').textContent=`Show hidden students (${hiddenN})`;
+  const hiddenN=ROWS.filter(x=>x.hidden&&inYear(x)&&($('lvl').value==='all'||levelOf(x.class)===$('lvl').value)).length; $('hidWrap').classList.toggle('hidden',!hiddenN); $('hidTxt').textContent=`Show hidden students (${hiddenN})`;
   const list=shown(), withMaths=list.filter(x=>x.n);
   const totQ=list.reduce((s,x)=>s+x.n,0), totOk=list.reduce((s,x)=>s+x.ok,0), secs=list.reduce((s,x)=>s+(+x.secs||0),0);
   const best=list.reduce((b,x)=>(x.bestStreak||0)>((b&&b.bestStreak)||0)?x:b,null);
   const tdy=new Date(); tdy.setHours(0,0,0,0); const activeToday=list.filter(x=>(x.last||0)>=tdy.getTime()).length;
-  const cn=$('cls').value==='all'?'All classes':$('cls').value;
+  const cn=$('cls').value==='all'?($('lvl').value==='all'?'All classes':'All '+$('lvl').value+' classes'):$('cls').value;
   $('tiles').innerHTML=[
     ['👥 Students',list.length,cn+' · '+YEAR],
     ['🧮 Questions answered',totQ.toLocaleString('en-AU'),''],
@@ -401,13 +416,18 @@ let AN={rows:[],picked:new Set(),per:'all',cls:'all',yr:YEAR,topics:[],tick:{}};
 const pad=n=>String(n).padStart(2,'0'), ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const splitKey=k=>{ const i=k.indexOf(' > '); return i<0?['Other',k]:[k.slice(0,i),k.slice(i+3)]; };
 function anOpen(){
-  $('anCls').innerHTML=$('cls').innerHTML; $('anCls').value=$('cls').value;
   $('anYr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('anYr').value=YEAR;
+  $('anLvl').innerHTML=lvlOpts(); $('anLvl').value=$('lvl').value;
+  $('anCls').innerHTML=classOptions($('anLvl').value,'all',YEAR,ROWS); $('anCls').value=$('cls').value;
+  if($('anCls').value!==$('cls').value) $('anCls').value='all';
   $('an').classList.remove('hidden'); AN.picked=new Set(); AN.first=true; anLoad();
 }
+function anRebuildCls(reset){ const cur=reset?'all':$('anCls').value; $('anCls').innerHTML=classOptions($('anLvl').value,cur,+$('anYr').value,ROWS); $('anCls').value=[...$('anCls').options].some(o=>o.value===cur)?cur:'all'; }
+function anYrChg(){ anRebuildCls(false); anLoad(); }
+function anLvlChg(){ anRebuildCls(true); anLoad(); }
 function anClose(){ $('an').classList.add('hidden'); document.body.classList.remove('rep-print'); }
 async function anLoad(){
-  const cls=$('anCls').value, yr=+$('anYr').value, per=$('anPer').value; AN.cls=cls; AN.yr=yr; AN.per=per;
+  const cls=$('anCls').value, lvl=$('anLvl').value, yr=+$('anYr').value, per=$('anPer').value; AN.cls=cls; AN.lvl=lvl; AN.yr=yr; AN.per=per;
   $('anStat').textContent='⏳ Loading…'; $('anRep').innerHTML='';
   let from=null,to=null; const now=new Date();
   if(per==='today'){ from=to=ymd(now); } else if(per==='7'){ const d=new Date(now); d.setDate(d.getDate()-6); from=ymd(d); to=ymd(now); }
@@ -416,7 +436,7 @@ async function anLoad(){
   if(!r||r.status!=='ok'){ $('anStat').innerHTML='<span class="neg">'+(r&&r.status==='not_set_up'?'The topic report is not switched on yet.':'That did not work. Try Refresh.')+'</span>'; return; }
   const yrOK=new Set(ROWS.filter(x=>x.yr===yr).map(x=>x.uid));
   AN.rows=(r.rows||[]).map(s=>({uid:s.class+'|'+s.key,name:s.name,class:s.class,topics:s.topics||{}}))
-    .filter(s=>per!=='all'||yrOK.has(s.uid)).sort((a,b)=>a.class.localeCompare(b.class,'en',{numeric:true})||a.name.localeCompare(b.name));
+    .filter(s=>(per!=='all'||yrOK.has(s.uid))&&(cls!=='all'||lvl==='all'||levelOf(s.class)===lvl)).sort((a,b)=>a.class.localeCompare(b.class,'en',{numeric:true})||a.name.localeCompare(b.name));
   const tp={}; AN.rows.forEach(s=>Object.entries(s.topics).forEach(([k,v])=>{ const o=tp[k]||(tp[k]={k,ok:0,n:0}); o.ok+=+v[0]||0; o.n+=+v[1]||0; }));
   AN.topics=Object.values(tp).filter(t=>t.n>0).sort((a,b)=>a.k.localeCompare(b.k));
   const keep=new Set(AN.topics.map(t=>t.k));
@@ -441,7 +461,7 @@ const pc=(ok,n)=>n?Math.round(100*ok/n):null;
 const hb=(lab,ok,n,cls)=>{ const p=pc(ok,n); return `<div class="hb ${p==null?'':p<50?'low':p<75?'mid':''} ${cls||''}"><div class="lab" title="${esc(lab)}">${esc(lab)}</div><div class="tr"><i style="width:${p||0}%"></i></div><div class="val">${p==null?'–':p+'%'} <span style="color:#777">(${ok}/${n})</span></div></div>`; };
 const tint=p=>p==null?'':p<50?'r':p<75?'m':'g';
 function anSel(s){ let ok=0,n=0; AN.picked.forEach(k=>{ const v=s.topics[k]; if(v){ ok+=+v[0]||0; n+=+v[1]||0; } }); return {ok,n}; }
-function anTitle(){ const per=AN.per==='today'?'Today':AN.per==='7'?'Last 7 days':'All results in '+AN.yr; return `${AN.cls==='all'?'All classes':AN.cls} · ${per} · Year ${AN.yr}`; }
+function anTitle(){ const per=AN.per==='today'?'Today':AN.per==='7'?'Last 7 days':'All results in '+AN.yr; return `${AN.cls==='all'?(AN.lvl&&AN.lvl!=='all'?'All '+AN.lvl+' classes':'All classes'):AN.cls} · ${per} · Year ${AN.yr}`; }
 function anDraw(){
   const rep=$('anRep'); const picked=AN.topics.filter(t=>AN.picked.has(t.k));
   if(!AN.topics.length){ rep.innerHTML=`<div class="emp">No maths results recorded for this class ${AN.per==='all'?'this year':'in this time'}.${AN.per!=='all'?'<br><small>Daily results are only recorded from the day daily tracking was switched on.</small>':''}</div>`; return; }
