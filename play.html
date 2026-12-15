@@ -292,7 +292,7 @@ button .fr b{width:auto;display:block;color:inherit}.fr b{font-weight:700}
 .csl{margin:0;padding:6px;list-style:none;background:#1e0b4b;border:3px solid #a855f7;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .csl[hidden]{display:none}
 .csl li{padding:7px 14px;border-radius:10px;font-size:20px;font-weight:800;color:#fff;cursor:pointer;margin:0;break-inside:avoid;line-height:1.2}
-.csl li:hover,.csl li.on{background:#4a044e}.csl li.dis{opacity:.45;cursor:default}.csl li.hd{font-size:14px;color:#c4b5fd;cursor:default;background:none!important;padding-top:8px}
+.csl li:hover,.csl li.on,.csl li.open{background:#4a044e}.csl li.oth{display:flex;justify-content:space-between;gap:14px;align-items:center}.csl li.oth .arr{opacity:.8}.csl.subl{z-index:210}.csl li.dis{opacity:.45;cursor:default}.csl li.hd{font-size:14px;color:#c4b5fd;cursor:default;background:none!important;padding-top:8px}
 .csb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.csb:after{content:"\25BE";flex:none;opacity:.7}.csb.need{border-color:#ef4444}.csb:disabled{opacity:.5;cursor:default}
 .tight li{font-size:15px!important;padding:3px 9px!important}.tight2 li{font-size:13px!important;padding:2px 7px!important}
 @media(max-width:700px){.csl li{font-size:16px}}
@@ -5583,7 +5583,7 @@ const LIN9=TL.find(t=>t[0]=='Linear relations'&&t[2]==9);
 Object.keys(ESS).forEach(y=>{regE(+y,ESS[y]);if(y==9&&LIN9){TL.splice(TL.indexOf(LIN9),1);const i=TL.findIndex(t=>t[2]==9&&t[0]=='Measurement');TL.splice(i>=0?i:TL.length,0,LIN9)}});
 /* which strands show for which year: the legacy general strands (Number, Algebra …) are replaced by the textbook chapters.
    Times tables and Time stay open to every year from 7 to 10, and the Year 9 exam revision strand is also open to Year 10. */
-TL.forEach(t=>{if(t[2]===undefined)t[2]=(t[0]=='Time'||t[0]=='Times tables')?'*':0;if(t[0]=='YEAR 9 EXAM REVISION')t[3]=[10]});
+TL.forEach(t=>{if(t[2]===undefined)t[2]=(t[0]=='Time'||t[0]=='Times tables')?'*':0});
 window.__EY=EY;
 
 /* "Review" topic at the end of every Essentials chapter strand (Years 7-12): mixes questions from all of that chapter's topics */
@@ -5594,8 +5594,6 @@ window.__EY=EY;
   if(ks.length)t[1].push(['Review',ks]);
 })})();
 
-/* the Year 9 exam revision strand is not part of this version */
-(()=>{const i=TL.findIndex(t=>t[0]=='YEAR 9 EXAM REVISION');if(i>=0)TL.splice(i,1)})();
 
 
 /* application rounds (round 4 onwards) keep using each chapter's own questions */
@@ -6453,12 +6451,20 @@ function yrNeed(){const L=document.getElementById('lv');if(!L||L.value!=='p'||(w
  let m=document.getElementById('yrmsg');if(!m){m=document.createElement('div');m.id='yrmsg';m.className='yrmsg';m.setAttribute('role','alert');row.insertAdjacentElement('afterend',m)}
  m.textContent='☝ Choose year level before you choose a strand.';clearTimeout(m._t);m._t=setTimeout(()=>m.remove(),3600);return true}
 function closeLists(except){['gl','tl','kl'].forEach(id=>{const l=document.getElementById(id);if(l&&l!==except)l.hidden=true});document.querySelectorAll('.csl').forEach(l=>{if(l!==except)l.hidden=true})}
+
+function addOther(l,s,o,lab){const li=document.createElement('li');li.className='oth';li.innerHTML='Other <span class="arr">\u25B8</span>';if(String(o.value)===String(s.value))li.classList.add('on');
+ const sub=document.createElement('ul');sub.className='csl subl';sub.hidden=true;sub._own=s;const si=document.createElement('li');si.textContent='Year 9 exam revision';if(String(o.value)===String(s.value))si.classList.add('on');
+ si.onclick=e=>{e.stopPropagation();closeLists();s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));lab()};sub.appendChild(si);document.body.appendChild(sub);
+ const show=()=>{sub.hidden=false;const r=li.getBoundingClientRect(),w=sub.offsetWidth,h=sub.offsetHeight;let x=r.right-4;if(x+w>innerWidth-4)x=Math.max(4,r.left-w+4);let y=Math.min(r.top-6,innerHeight-h-4);sub.style.left=x+'px';sub.style.top=Math.max(4,y)+'px';li.classList.add('open')};
+ const hide=()=>{if(!sub.matches(':hover')&&!li.matches(':hover')){sub.hidden=true;li.classList.remove('open')}};
+ li.onmouseenter=show;li.onclick=e=>{e.stopPropagation();show()};li.onmouseleave=()=>setTimeout(hide,200);sub.onmouseleave=()=>setTimeout(hide,200);
+ l._sub=sub;l.appendChild(li)}
 function csEnh(s){if(s.dataset.cs||s.id=='gs')return;s.dataset.cs='1';s.style.display='none';
  const w=document.createElement('div');w.className='gw';const b=document.createElement('button');b.type='button';b.className='csb';b.setAttribute('aria-haspopup','listbox');
  const l=document.createElement('ul');l.className='csl';l.hidden=true;l.setAttribute('role','listbox');w.append(b);document.body.appendChild(l);l._own=s;s.insertAdjacentElement('afterend',w);
  const lab=()=>{const o=s.options[s.selectedIndex],t=o?o.text:'';if(b.textContent!==t)b.textContent=t;if(b.disabled!==s.disabled)b.disabled=s.disabled;b.classList.toggle('need',s.classList.contains('need'))};
- const build=()=>{l.innerHTML='';const add=(o,hd)=>{const li=document.createElement('li');li.textContent=o.text||o.label;if(hd)li.className='hd';else{li.setAttribute('role','option');if(o.disabled)li.className='dis';else li.onclick=e=>{e.stopPropagation();l.hidden=true;s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));lab()};if(o.value==s.value)li.classList.add('on')}l.appendChild(li)};
-  [...s.children].forEach(c=>{if(c.tagName=='OPTGROUP'){add({label:c.label},1);[...c.children].forEach(o=>add(o))}else add(c)})};
+ const build=()=>{if(l._sub){l._sub.remove();l._sub=null}l.innerHTML='';const add=(o,hd)=>{const li=document.createElement('li');li.textContent=o.text||o.label;if(hd)li.className='hd';else{li.setAttribute('role','option');if(o.disabled)li.className='dis';else li.onclick=e=>{e.stopPropagation();l.hidden=true;s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));lab()};if(o.value==s.value)li.classList.add('on')}l.appendChild(li)};
+  [...s.children].forEach(c=>{if(c.tagName=='OPTGROUP'){add({label:c.label},1);[...c.children].forEach(o=>add(o))}else if(s.id=='sS'&&/EXAM REVISION/i.test(c.text)){if(!l.querySelector('.oth'))addOther(l,s,c,lab)}else add(c)})};
  b.onclick=e=>{e.stopPropagation();if(s.id=='sS'&&yrNeed()){closeLists();return}if(!l.hidden){l.hidden=true;return}closeLists(l);build();l.hidden=false;fitPop(l,b)};
  b.onkeydown=e=>{if(e.key=='Escape')l.hidden=true;else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();const i=s.selectedIndex+(e.key=='ArrowDown'?1:-1);if(i>=0&&i<s.options.length){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));lab()}}};
  s._csLab=lab;lab()}
