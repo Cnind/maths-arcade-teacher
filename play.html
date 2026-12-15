@@ -283,6 +283,10 @@ button .fr b{width:auto;display:block;color:inherit}.fr b{font-weight:700}
 #wrap.big>#ov.qz{inset:auto;left:0;top:0;width:1100px;height:618.75px;zoom:var(--k)}
 .hrow{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}.hrow h2{flex:1;margin-right:0}.hbtn{flex:none;margin-left:auto;align-self:flex-start;padding:8px 14px;border:3px solid #facc15;border-radius:14px;background:#fef9c3;color:#713f12;font:800 16px var(--bd,system-ui);cursor:pointer;white-space:nowrap}.hbtn.used{opacity:.75}.hbtn.pulse{animation:hbp .8s ease-in-out infinite}@keyframes hbp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(250,204,21,.9)}50%{transform:scale(1.12);box-shadow:0 0 0 12px rgba(250,204,21,0)}}
 #tl:not([hidden]),#kl:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:6px;align-content:start}#tl li.all,#kl li.all,#tl li:last-child,#kl li:last-child{grid-column:1/-1}#tl li:last-child,#kl li:last-child{position:sticky;bottom:-6px;background:var(--card);z-index:1}#tl li,#kl li{align-items:flex-start}#tl li input,#kl li input{margin-top:2px}#tl li label,#kl li label{cursor:pointer;width:auto!important;flex:1;font-size:inherit!important;color:inherit!important;line-height:1.2}#tl li,#kl li{padding:5px 8px}#sK.need{border-color:#ef4444}@media(max-width:480px){#tl:not([hidden]),#kl:not([hidden]){grid-template-columns:1fr}}
+.yrmsg{margin:-2px 0 6px 120px;font:800 17px system-ui,sans-serif;color:#b91c1c;background:#fee2e2;border:2px solid #ef4444;border-radius:10px;padding:5px 12px;width:fit-content;animation:yrmIn .25s ease-out}@keyframes yrmIn{from{opacity:0;transform:translateY(-4px)}}
+.csb.pulseNeed{border-color:#ef4444!important;animation:yrPulse .6s ease-in-out 5}@keyframes yrPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.9);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(239,68,68,0);transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.csb.pulseNeed{animation:none;box-shadow:0 0 0 4px rgba(239,68,68,.8)}}
+@media(max-width:700px){.yrmsg{margin-left:0;font-size:15px}}
 /* no-scroll drop-downs: every list opens fully on screen (fixed position, extra columns / tighter rows if the window is short) */
 #gl,#tl,#kl,.csl{position:fixed;max-height:none!important;overflow:visible!important;z-index:200}
 .csl{margin:0;padding:6px;list-style:none;background:#1e0b4b;border:3px solid #a855f7;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
@@ -422,7 +426,7 @@ addEventListener('pagehide',()=>flush(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true)});
 
 /* ---- menu pieces ---- */
-const lvOpts='<option value="p">Choose your year level…</option>'+[7,8,9,10,11,12].map(y=>`<option value="${y}">Year ${y}</option>`).join('');
+const lvOpts='<option value="p">Year level…</option>'+[7,8,9,10,11,12].map(y=>`<option value="${y}">Year ${y}</option>`).join('');
 const MA={
  cfg:C,teacher:TEACHER,tmode:TEACHER?(C.tmode||'both'):'student',
  student:()=>!TEACHER,
@@ -436,9 +440,9 @@ const MA={
  idRows(){
   if(TEACHER)return '';
   const p=who();
-  return `<div class="row maWho"><label>Name</label><input id="maName" class="maI" maxlength="30" placeholder="First name and last initial" autocomplete="off" spellcheck="false" value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="MA.nameIn(this)"></div><div class="row maWho"><label>Class</label><select id="lv" autocomplete="off" onchange="yrPick();fillSt();chk()"><option value="p">Choose your year level…</option><option value="7">Year 7</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option></select><select id="clsSel" autocomplete="off" onchange="chk()" disabled><option value="p">Choose year first</option></select></div>`},
+  return `<div class="row maWho"><label>Name</label><input id="maName" class="maI" maxlength="30" placeholder="First name and last initial" autocomplete="off" spellcheck="false" value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="MA.nameIn(this)"></div><div class="row maWho"><label>Class</label><select id="lv" autocomplete="off" onchange="yrPick();fillSt();chk()"><option value="p">Year level…</option><option value="7">Year 7</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option></select><select id="clsSel" autocomplete="off" onchange="chk()" disabled><option value="p">Choose year first</option></select></div>`},
  rows(){
-  if(TEACHER)return `<div class="row"><label>Year level</label><select id="lv" autocomplete="off" onchange="yrPick();fillSt();chk()"><option value="p">Choose your year level…</option><option value="7">Year 7</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option></select></div><div class="row" id="clrow" style="display:none"><select id="clsSel" autocomplete="off"></select></div>`;
+  if(TEACHER)return `<div class="row"><label>Year level</label><select id="lv" autocomplete="off" onchange="yrPick();fillSt();chk()"><option value="p">Year level…</option><option value="7">Year 7</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option></select></div><div class="row" id="clrow" style="display:none"><select id="clsSel" autocomplete="off"></select></div>`;
   return ''},
  nameIn(el){const v=cleanName(el.value);if(v!==el.value)el.value=v;chk()},
  nameOk:()=>{const e=document.getElementById('maName');return !!(e&&cleanName(e.value).trim().length>=2)},
@@ -529,7 +533,7 @@ const CLSEL=()=>document.getElementById('clsSel');let qYr=null;const QY=()=>qYr|
 
 /* classes: pick the year group first, then only that year's classes are listed */
 const CLS={7:[...Array(11)].map((_,i)=>'7Math'+(i+1)),8:[...Array(12)].map((_,i)=>'8Math'+(i+1)),9:[...Array(12)].map((_,i)=>'9Math'+(i+1)),10:[...Array(11)].map((_,i)=>'10Math'+(i+1)),11:[...Array(8)].map((_,i)=>'11Math'+(i+1)).concat(['11Math Flexi']),12:[...Array(6)].map((_,i)=>'12Math'+(i+1)).concat(['12Flexi'])};
-function yrPick(){qYr=null;const c=CLSEL(),r=document.getElementById('clrow');if(!c)return;const y=lv.value;c.innerHTML=opt('p',y=='p'?'Choose year first':'Choose your class\u2026')+(CLS[y]||[]).map(n=>opt(n,n)).join('');c.value='p';if(r)r.style.display=y=='p'?'none':'';c.disabled=y=='p';yrNote()}
+function yrPick(){qYr=null;const _m=document.getElementById('yrmsg');if(_m)_m.remove();const c=CLSEL(),r=document.getElementById('clrow');if(!c)return;const y=lv.value;c.innerHTML=opt('p',y=='p'?'Choose year first':'Choose your class\u2026')+(CLS[y]||[]).map(n=>opt(n,n)).join('');c.value='p';if(r)r.style.display=y=='p'?'none':'';c.disabled=y=='p';yrNote()}
 /* bottom right: look at the questions of a different year level (the class stays the same) */
 function yrNote(){const b=document.getElementById('yrn');if(!b)return;const h=lv.value;b.innerHTML=qYr&&qYr!=h?`<b>Showing Year ${qYr} questions</b> (your class stays ${CLSEL().value=='p'?'the same':CLSEL().value})`:'';b.style.display=qYr&&qYr!=h?'':'none'}
 function yrChg(){const p=document.getElementById('yrp');if(!p)return;if(p.style.display=='flex'){p.style.display='none';return}p.innerHTML=[7,8,9,10,11,12].map(y=>`<button type="button" class="${QY()==y?'on':''}" onclick="yrSet(${y})">Year ${y}</button>`).join('');p.style.display='flex'}
@@ -5590,6 +5594,9 @@ window.__EY=EY;
   if(ks.length)t[1].push(['Review',ks]);
 })})();
 
+/* the Year 9 exam revision strand is not part of this version */
+(()=>{const i=TL.findIndex(t=>t[0]=='YEAR 9 EXAM REVISION');if(i>=0)TL.splice(i,1)})();
+
 
 /* application rounds (round 4 onwards) keep using each chapter's own questions */
 })();
@@ -6439,6 +6446,12 @@ function fitPop(l,b){if(l.parentNode!==document.body){if(l.id)document.querySele
  if(h>vh-2*M){l.classList.add('tight');h=put()}
  if(h>vh-2*M){l.classList.add('tight2');h=put()}
  let top=r.bottom+6;if(top+h>vh-M)top=vh-h-M;if(r.top-6-h>=M&&r.bottom+6+h>vh-M)top=r.top-6-h;top=Math.max(M,top);l.style.top=top+'px';const q=l.getBoundingClientRect(),lf=parseFloat(l.style.left);if(Math.abs(q.top-top)>.5)l.style.top=(top-(q.top-top))+'px';if(Math.abs(q.left-lf)>.5)l.style.left=(lf-(q.left-lf))+'px'}
+
+/* choosing a strand before a year level: pulse the year level box and say what to do */
+function yrNeed(){const L=document.getElementById('lv');if(!L||L.value!=='p'||(window.MA&&MA.teacher&&0))return false;
+ const b=L.parentNode.querySelector('.csb'),row=L.closest('.row');if(b){b.classList.remove('pulseNeed');void b.offsetWidth;b.classList.add('pulseNeed');setTimeout(()=>b.classList.remove('pulseNeed'),3200)}
+ let m=document.getElementById('yrmsg');if(!m){m=document.createElement('div');m.id='yrmsg';m.className='yrmsg';m.setAttribute('role','alert');row.insertAdjacentElement('afterend',m)}
+ m.textContent='☝ Choose year level before you choose a strand.';clearTimeout(m._t);m._t=setTimeout(()=>m.remove(),3600);return true}
 function closeLists(except){['gl','tl','kl'].forEach(id=>{const l=document.getElementById(id);if(l&&l!==except)l.hidden=true});document.querySelectorAll('.csl').forEach(l=>{if(l!==except)l.hidden=true})}
 function csEnh(s){if(s.dataset.cs||s.id=='gs')return;s.dataset.cs='1';s.style.display='none';
  const w=document.createElement('div');w.className='gw';const b=document.createElement('button');b.type='button';b.className='csb';b.setAttribute('aria-haspopup','listbox');
@@ -6446,7 +6459,7 @@ function csEnh(s){if(s.dataset.cs||s.id=='gs')return;s.dataset.cs='1';s.style.di
  const lab=()=>{const o=s.options[s.selectedIndex],t=o?o.text:'';if(b.textContent!==t)b.textContent=t;if(b.disabled!==s.disabled)b.disabled=s.disabled;b.classList.toggle('need',s.classList.contains('need'))};
  const build=()=>{l.innerHTML='';const add=(o,hd)=>{const li=document.createElement('li');li.textContent=o.text||o.label;if(hd)li.className='hd';else{li.setAttribute('role','option');if(o.disabled)li.className='dis';else li.onclick=e=>{e.stopPropagation();l.hidden=true;s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));lab()};if(o.value==s.value)li.classList.add('on')}l.appendChild(li)};
   [...s.children].forEach(c=>{if(c.tagName=='OPTGROUP'){add({label:c.label},1);[...c.children].forEach(o=>add(o))}else add(c)})};
- b.onclick=e=>{e.stopPropagation();if(!l.hidden){l.hidden=true;return}closeLists(l);build();l.hidden=false;fitPop(l,b)};
+ b.onclick=e=>{e.stopPropagation();if(s.id=='sS'&&yrNeed()){closeLists();return}if(!l.hidden){l.hidden=true;return}closeLists(l);build();l.hidden=false;fitPop(l,b)};
  b.onkeydown=e=>{if(e.key=='Escape')l.hidden=true;else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();const i=s.selectedIndex+(e.key=='ArrowDown'?1:-1);if(i>=0&&i<s.options.length){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));lab()}}};
  s._csLab=lab;lab()}
 function csScan(){document.querySelectorAll('.csl').forEach(l=>{if(l._own&&!l._own.isConnected)l.remove()});document.querySelectorAll('.menu .row select,#mn select').forEach(csEnh);document.querySelectorAll('select[data-cs]').forEach(s=>s._csLab&&s._csLab())}
