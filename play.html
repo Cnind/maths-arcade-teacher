@@ -442,7 +442,7 @@ const MA={
   return `<div class="row" style="display:none"><select id="lv" autocomplete="off">${lvOpts}</select></div>`},
  nameIn(el){const v=cleanName(el.value);if(v!==el.value)el.value=v;chk()},
  nameOk:()=>{const e=document.getElementById('maName');return !!(e&&cleanName(e.value).trim().length>=2)},
- setClass(c){const e=document.getElementById('lv');if(e)e.value=c&&c!=='p'?String(yearOf(c)):'p'},
+ setClass(c){const e=document.getElementById('lv');if(e)e.value=c&&c!=='p'?String(yearOf(c)):'p';if(typeof fillSt==='function'&&document.getElementById('sS'))fillSt()},
  needUI(show){if(TEACHER)return;const n=document.getElementById('maName'),c=document.getElementById('maClass');
   if(n)n.classList.toggle('need',show&&!MA.nameOk());const yy=document.getElementById('maYear');if(yy)yy.classList.toggle('need',show&&yy.value==='p');if(c)c.classList.toggle('need',show&&c.value==='p')},
  commit(){if(TEACHER)return;const n=document.getElementById('maName'),c=document.getElementById('maClass');if(!n||!c)return;
@@ -460,10 +460,11 @@ const MA={
   const lv=document.getElementById('lv');if(lv&&lv.value==='p'&&C.tmode==='games')lv.value='9';
  },
  /* strand list: every strand from every year, grouped, with the year level shown */
- strandOpts(){
+ strandOpts(y){
+  y=+y||0;
   const o=(v,t)=>`<option value="${v}">${t}</option>`;let gen='',g9='',g11='',g12='',gx='';
   TL.forEach(([n,,yy],i)=>{const lab=yy&&!/year\s*\d/i.test(n)?`${n} (Year ${yy})`:n,h=o(i,lab);
-   if(!yy)gen+=h;else if(yy==9)g9+=h;else if(yy==11)g11+=h;else if(yy==12)g12+=h;else gx+=h});
+   if(!yy)gen+=h;else if(yy==9)g9+=h;else if(yy==11){if(y==11)g11+=h}else if(yy==12){if(y==12)g12+=h}else gx+=h});
   return o('p','Choose your strand…')+o('','All strands (mixed for my year level)')+
    `<optgroup label="Strands for every year level">${gen}</optgroup>`+(g9?`<optgroup label="Year 9">${g9}</optgroup>`:'')+(gx?`<optgroup label="Other">${gx}</optgroup>`:'')+
    (g11?`<optgroup label="Year 11 (Nelson Essential chapters)">${g11}</optgroup>`:'')+(g12?`<optgroup label="Year 12 (Nelson Essential chapters)">${g12}</optgroup>`:'')+
@@ -523,7 +524,7 @@ const LB={dl:'Drawing a line from a graph',gyi:'Finding gradient and y-intercept
 const MIN={gyi:9,dl:9,plot:9,sci:8,pyth:8,quad:9,sim:10,a_circ:8,c_circ:8,v_tri:8,s_rect:8,cap_conv:8,cap_tank:8,v_cyl:9,s_tri:9,s_cyl:9,v_cone:10,v_sph:10,v_pyr:10};
 const opt=(v,t)=>`<option value="${v}">${t}</option>`;
 const vis=(el,on)=>(el.closest('.row')||el.parentNode).style.display=on?'':'none';
-const stOpts=()=>MA.strandOpts();
+const stOpts=y=>MA.strandOpts(y);
 function fillSt(){const v=sS.value;sS.innerHTML=stOpts(lv.value);const ok=[...sS.options].some(o=>o.value==v);sS.value=ok?v:'p';if(!ok)fillT()}
 /* topics: tick as many as you like. sT.value is 'p' (none chosen yet), '' (all topics) or a list of topic numbers like '0,2' */
 const tIdx=()=>sT.value===''||sT.value=='p'?[]:sT.value.split(',').map(Number);
