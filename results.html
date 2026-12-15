@@ -20,6 +20,7 @@ button{cursor:pointer;border:none}
 .btn{background:linear-gradient(180deg,#7b5cff,#5a3be0);padding:10px 18px;border-radius:14px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #3a2399}
 .btn:hover{filter:brightness(1.12)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2399}
 .btn.green{background:linear-gradient(180deg,#4cf09a,#17b863);color:#04331a;box-shadow:0 4px 0 #0c7a40}
+.btn.gold{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2500;box-shadow:0 4px 0 #b37400}
 .btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
 .btn.red{background:linear-gradient(180deg,#ff7088,#e0334f);color:#fff;box-shadow:0 4px 0 #8e1a2d}
 .btn:disabled{filter:grayscale(.8) brightness(.7);cursor:wait}
@@ -43,10 +44,11 @@ button{cursor:pointer;border:none}
 .tile small{color:var(--mut);font-size:14px} .tile b{display:block;font-size:26px;margin-top:2px}
 .tile em{font-style:normal;font-size:13px;color:var(--mut);display:block;margin-top:-2px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.filters #q,.filters select{padding:9px 12px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.filters #q,.filters select,.anctl select{padding:9px 12px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
 .filters #q{flex:1;min-width:180px}
-.filters select option,.filters select optgroup{background:#25104a;color:var(--txt)}
+select option,select optgroup{background:#25104a;color:var(--txt)}
 .filters #cls{border-color:var(--gold);font-weight:600}
+.filters #yr{border-color:var(--cyan);font-weight:600}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -93,8 +95,54 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
 .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
 .sc div{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mut)}
 .sc b{display:block;font-size:20px;color:var(--txt)}
-@media(max-width:600px){.top .logo{display:none}.top h1{font-size:22px}}
-@media print{body{background:#fff;color:#000}.btns,.filters,.note,.eye{display:none}tbody tr.sel{animation:none;background:none;box-shadow:none}.wrap,.tile{border-color:#ccc;background:none}th{background:#eee;color:#000}.logo{display:none}.cls{border-color:#999;color:#000;background:none}}
+/* ---------- topic report / graphs ---------- */
+#an{position:fixed;inset:0;z-index:40;background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:auto;padding:16px}
+.anin{max-width:1300px;margin:0 auto}
+.anhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.anhead h2{margin:0;flex:1;font-size:26px}
+.anctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.anctl label{color:var(--mut);font-size:14px;display:flex;flex-direction:column;gap:3px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.pick h3{margin:0 0 8px;font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick .mini{font-size:13px;padding:4px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.strands{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;max-height:320px;overflow:auto}
+.strand{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.strand>.chk{font-weight:700;color:var(--gold)}
+.strand .tp{margin:4px 0 0 22px;display:grid;gap:2px}
+.strand .tp .chk{font-size:14px}
+.strand .tp small{color:var(--mut)}
+.rep{background:#fff;color:#111;border-radius:16px;padding:20px 22px;margin-top:6px}
+.rep h1{margin:0 0 2px;font-size:24px;color:#111}
+.rep h2{font-size:19px;margin:22px 0 8px;color:#222;border-bottom:2px solid #ddd;padding-bottom:3px}
+.rep .sub{color:#555;font-size:14px;margin-bottom:6px}
+.hb{display:grid;grid-template-columns:minmax(120px,300px) 1fr 110px;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.hb .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{background:#e5e7eb;height:18px;border-radius:5px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:#16a34a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hb.mid .tr i{background:#f59e0b}.hb.low .tr i{background:#dc2626}
+.hb .val{font-size:13px;color:#333;text-align:right}
+.hb.tot .lab,.hb.tot .val{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.card h3{margin:0 0 6px;font-size:16px;color:#111;display:flex;justify-content:space-between;gap:8px}
+.card .hb{grid-template-columns:minmax(90px,150px) 1fr 70px;font-size:12.5px}
+.rep table{font-size:13px;color:#111}.rep th,.rep td{border:1px solid #d1d5db;padding:4px 7px;position:static;cursor:default;white-space:normal;color:#111}
+.rep th{background:#eef2ff;color:#111;font-size:12.5px}
+.rep td.g{background:#dcfce7}.rep td.m{background:#fef3c7}.rep td.r{background:#fee2e2}
+.rep tr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep td.g,.rep td.m,.rep td.r{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep .emp{color:#777;padding:20px;text-align:center}
+@media(max-width:600px){.top .logo{display:none}.top h1{font-size:22px}.hb{grid-template-columns:90px 1fr 80px}}
+@media print{
+ body{background:#fff;color:#000}
+ body.rep-print #res,body.rep-print #lock,body.rep-print #ov{display:none!important}
+ body.rep-print #an{position:static;background:#fff;padding:0;overflow:visible;display:block!important}
+ body.rep-print .anhead,body.rep-print .anctl,body.rep-print .pick{display:none!important}
+ body.rep-print .rep{border-radius:0;padding:0}
+ body:not(.rep-print) .btns,body:not(.rep-print) .filters,body:not(.rep-print) .note,body:not(.rep-print) .eye{display:none}
+ tbody tr.sel{animation:none;background:none;box-shadow:none}.wrap,.tile{border-color:#ccc;background:none}th{background:#eee;color:#000}.logo{display:none}.cls{border-color:#999;color:#000;background:none}
+ @page{margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -118,6 +166,7 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
     <div class="logo">MATHS ARCADE</div>
     <h1>📊 Class results</h1>
     <div class="btns">
+      <button class="btn gold" onclick="anOpen()" title="Graphs and a printable table for the topics you choose">📈 Topic graphs &amp; report</button>
       <button class="btn ghost" id="refreshBtn" onclick="refresh()">🔄 Refresh</button>
       <button class="btn red" id="removeBtn" onclick="removeAsk()" title="Click one or more students first">🗑️ Remove</button>
       <a class="btn ghost" href="./" style="text-decoration:none;color:inherit;display:inline-block" title="Back to the teacher page">🏠 Home</a>
@@ -130,6 +179,7 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
   </div>
   <div class="tiles" id="tiles"></div>
   <div class="filters">
+    <select id="yr" onchange="onYear()" title="Year the students played in"></select>
     <select id="cls" onchange="draw()" title="Show one class"></select>
     <input id="q" placeholder="🔎 Search for a student's name" oninput="draw()">
     <select id="when" onchange="draw()" title="Only show students who played recently">
@@ -146,8 +196,30 @@ tbody tr.idle{background:rgba(255,154,60,.17)} tbody tr.idle td:first-child{box-
     <thead><tr id="head"></tr></thead>
     <tbody id="body"></tbody>
   </table></div>
-  <div class="note mut">Students appear here once they have answered a question or played a game on the student page with their name and class. Click a column heading to sort. Click a student to select them for 🗑️ Remove, or press 🔍 to see their topics. <span class="key"></span><b style="color:#ffc58a">Orange</b> = hasn't played for 2 weeks or more. Updated <span id="stamp"></span>.</div>
+  <div class="note mut">Students appear here once they have answered a question or played a game on the student page with their name and class. The <b>Year</b> drop-down shows students by the year they last played. Click a column heading to sort. Click a student to select them for 🗑️ Remove, or press 🔍 to see their topics. <span class="key"></span><b style="color:#ffc58a">Orange</b> = hasn't played for 2 weeks or more. Updated <span id="stamp"></span>.</div>
 </div>
+
+<!-- topic graphs & report -->
+<div id="an" class="hidden"><div class="anin">
+  <div class="anhead">
+    <h2>📈 Topic graphs &amp; report</h2>
+    <button class="btn green" onclick="anPrint()" title="Opens the print window. Choose “Save as PDF” as the printer to save a PDF.">🖨️ Print / Save as PDF</button>
+    <button class="btn ghost" onclick="anCSV()">⬇️ Download table (spreadsheet)</button>
+    <button class="btn ghost" onclick="anClose()">✖ Close</button>
+  </div>
+  <div class="anctl">
+    <label>Class<select id="anCls" onchange="anLoad()"></select></label>
+    <label>Year<select id="anYr" onchange="anLoad()"></select></label>
+    <label>Results from<select id="anPer" onchange="anLoad()">
+      <option value="today">Today only</option>
+      <option value="7">The last 7 days</option>
+      <option value="all" selected>All results this year</option>
+    </select></label>
+    <span class="mut" id="anStat"></span>
+  </div>
+  <div class="pick" id="anPick"></div>
+  <div class="rep" id="anRep"></div>
+</div></div>
 
 <div id="ov" class="ov hidden" onclick="if(event.target===this)closeAsk()"><div class="box" id="ovBox"></div></div>
 
@@ -160,10 +232,11 @@ const CLASS_GROUPS=[['Year 7',11,'7Math'],['Year 8',12,'8Math'],['Year 9',12,'9M
 CLASS_GROUPS[4][1].push('11Math Flexi'); CLASS_GROUPS[5][1].push('12Flexi');
 const CLASS_ORDER=[].concat(...CLASS_GROUPS.map(g=>g[1]));
 const GAMES=[['snake','🐍','Snake'],['tetris','🧱','Tetris'],['pacman','👻','Pac-Man'],['flappy','🐦','Flappy Bird'],['invaders','👾','Space Invaders'],['mario','🍄','Mario'],['sonic','💨','Sonic']];
+const YEARS=[2026,2027,2028], DEFAULT_YEAR=2027;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let CODE=null, ROWS=[], SORT={k:'nameKey',dir:1}, SEL=new Set();
+let CODE=null, ROWS=[], SORT={k:'nameKey',dir:1}, SEL=new Set(), YEAR=DEFAULT_YEAR;
 ['stuLink1','stuLink2'].forEach(i=>$(i).href=STUDENT_URL);
 
 async function rpc(fn,args){
@@ -176,9 +249,10 @@ async function rpc(fn,args){
 }
 function waitMsg(ms){ const s=Math.ceil((ms||30000)/1000); return `Too many wrong tries. Wait ${s>=60?Math.ceil(s/60)+' minute'+(s>=120?'s':''):s+' seconds'} and try again.`; }
 const keyOf=x=>x.class+'|'+x.key;
+const yearOf=ms=>ms?new Date(ms).getFullYear():null;
 function prep(x){ const n=+x.n||0, ok=+x.ok||0, games=x.games||{};
   let gp=0; GAMES.forEach(g=>{ if(games[g[0]]) gp+=+games[g[0]].plays||0; });
-  return {...x, ok, n, pct:n?ok/n:null, nameKey:String(x.name||'').toLowerCase(), clsN:CLASS_ORDER.indexOf(x.class), hidden:!!x.hidden, gp, mins:Math.round((+x.secs||0)/60), uid:keyOf(x)}; }
+  return {...x, ok, n, pct:n?ok/n:null, nameKey:String(x.name||'').toLowerCase(), clsN:CLASS_ORDER.indexOf(x.class), hidden:!!x.hidden, gp, mins:Math.round((+x.secs||0)/60), uid:keyOf(x), yr:yearOf(x.last)}; }
 async function fetchRows(code){
   let r; try{ r=await rpc('ma_teacher_results',{p_teacher:code}); }
   catch(e){ return 'Could not reach the internet. Check the connection and try again.'; }
@@ -196,23 +270,28 @@ async function unlock(){
   if(e){ $('err').textContent=e; $('code').select(); return; }
   CODE=code; $('code').value=''; $('err').textContent='';
   try{ sessionStorage.setItem('ma_code',code); }catch(_){}
-  $('lock').classList.add('hidden'); $('res').classList.remove('hidden'); buildClassMenu(); draw();
+  $('lock').classList.add('hidden'); $('res').classList.remove('hidden'); buildYearMenu(); buildClassMenu(); draw();
   if(!tutSeen()) tutShow();
 }
 async function refresh(){
   if(!CODE) return lockPage(); const b=$('refreshBtn'); b.disabled=true; b.textContent='⏳ Loading…';
   const e=await fetchRows(CODE); b.disabled=false; b.textContent='🔄 Refresh';
-  if(e){ $('count').innerHTML='<span class="neg">⚠️ '+esc(e)+'</span>'; return; } draw();
+  if(e){ $('count').innerHTML='<span class="neg">⚠️ '+esc(e)+'</span>'; return; } buildClassMenu(); draw();
 }
-function lockPage(){ CODE=null; ROWS=[]; SEL.clear(); closeAsk(); $('body').innerHTML=''; $('res').classList.add('hidden'); $('lock').classList.remove('hidden'); $('code').focus(); }
+function lockPage(){ CODE=null; ROWS=[]; SEL.clear(); closeAsk(); anClose(); $('body').innerHTML=''; $('res').classList.add('hidden'); $('lock').classList.remove('hidden'); $('code').focus(); }
 let idleT; function idle(){ clearTimeout(idleT); idleT=setTimeout(()=>{ if(CODE) lockPage(); },30*60*1000); }
 ['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev,idle,{passive:true})); idle();
 
-/* class drop-down: every class is always there, with how many students it has */
+/* year drop-down: 2026, 2027, 2028 (starts on 2027) */
+function buildYearMenu(){ $('yr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('yr').value=YEAR; }
+function onYear(){ YEAR=+$('yr').value; buildClassMenu(); draw(); }
+const inYear=x=>x.yr===YEAR;
+
+/* class drop-down: every class is always there, with how many students it has this year */
 function buildClassMenu(){
-  const cur=$('cls').value||'all', cnt={}; ROWS.filter(x=>!x.hidden).forEach(x=>cnt[x.class]=(cnt[x.class]||0)+1);
+  const cur=$('cls').value||'all', cnt={}; const vis=ROWS.filter(x=>!x.hidden&&inYear(x)); vis.forEach(x=>cnt[x.class]=(cnt[x.class]||0)+1);
   const unknown=[...new Set(ROWS.map(x=>x.class))].filter(c=>!CLASS_ORDER.includes(c));
-  $('cls').innerHTML='<option value="all">All classes ('+ROWS.filter(x=>!x.hidden).length+')</option>'+
+  $('cls').innerHTML='<option value="all">All classes ('+vis.length+')</option>'+
     CLASS_GROUPS.map(([g,cs])=>`<optgroup label="${g}">${cs.map(c=>`<option value="${esc(c)}">${esc(c)}${cnt[c]?' ('+cnt[c]+')':''}</option>`).join('')}</optgroup>`).join('')+
     (unknown.length?`<optgroup label="Other">${unknown.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`:'');
   $('cls').value=[...$('cls').options].some(o=>o.value===cur)?cur:'all';
@@ -243,21 +322,21 @@ function shown(){
   const q=$('q').value.trim().toLowerCase(), w=$('when').value, c=$('cls').value; let from=0;
   if(w==='today'){ const d=new Date(); d.setHours(0,0,0,0); from=d.getTime(); } else if(+w) from=Date.now()-(+w)*864e5;
   const sh=$('showHid').checked;
-  const list=ROWS.filter(x=>(sh||!x.hidden)&&(c==='all'||x.class===c)&&(!q||x.nameKey.includes(q))&&(!from||(x.last||0)>=from));
+  const list=ROWS.filter(x=>inYear(x)&&(sh||!x.hidden)&&(c==='all'||x.class===c)&&(!q||x.nameKey.includes(q))&&(!from||(x.last||0)>=from));
   const k=SORT.k, d=SORT.dir;
   list.sort((a,b)=>{ const A=a[k], B=b[k]; if(A==null&&B==null) return a.nameKey.localeCompare(b.nameKey); if(A==null) return 1; if(B==null) return -1;
     return (typeof A==='string'?A.localeCompare(B):A-B)*d || a.nameKey.localeCompare(b.nameKey); });
   return list;
 }
 function draw(){
-  const hiddenN=ROWS.filter(x=>x.hidden).length; $('hidWrap').classList.toggle('hidden',!hiddenN); $('hidTxt').textContent=`Show hidden students (${hiddenN})`;
+  const hiddenN=ROWS.filter(x=>x.hidden&&inYear(x)).length; $('hidWrap').classList.toggle('hidden',!hiddenN); $('hidTxt').textContent=`Show hidden students (${hiddenN})`;
   const list=shown(), withMaths=list.filter(x=>x.n);
   const totQ=list.reduce((s,x)=>s+x.n,0), totOk=list.reduce((s,x)=>s+x.ok,0), secs=list.reduce((s,x)=>s+(+x.secs||0),0);
   const best=list.reduce((b,x)=>(x.bestStreak||0)>((b&&b.bestStreak)||0)?x:b,null);
   const tdy=new Date(); tdy.setHours(0,0,0,0); const activeToday=list.filter(x=>(x.last||0)>=tdy.getTime()).length;
   const cn=$('cls').value==='all'?'All classes':$('cls').value;
   $('tiles').innerHTML=[
-    ['👥 Students',list.length,cn],
+    ['👥 Students',list.length,cn+' · '+YEAR],
     ['🧮 Questions answered',totQ.toLocaleString('en-AU'),''],
     ['✅ Maths correct',totQ?Math.round(100*totOk/totQ)+'%':'–',withMaths.length+' student'+(withMaths.length==1?'':'s')+' with maths'],
     ['🔥 Best streak',best&&best.bestStreak?best.bestStreak:'–',best&&best.bestStreak?esc(best.name):''],
@@ -266,7 +345,7 @@ function draw(){
   ].map(([a,b,c])=>`<div class="tile"><small>${a}</small><b>${b}</b>${c?`<em>${c}</em>`:''}</div>`).join('');
   $('head').innerHTML=COLS.map(c=>`<th class="${c.cls||''}${SORT.k===c.k?' on':''}" ${c.nosort?'':`onclick="sortBy('${c.k}')"`}>${c.l}${SORT.k===c.k?(SORT.dir>0?' ▲':' ▼'):''}</th>`).join('');
   $('body').innerHTML=list.length?list.map((x,i)=>`<tr class="${SEL.has(x.uid)?'sel':''}${x.hidden?' hid':''}${isIdle(x)?' idle':''}" onclick="toggleSel(this,${i})">${COLS.map(c=>`<td class="${c.cls||''}">${c.k==='rank'?i+1:c.f(x)}</td>`).join('')}</tr>`).join('')
-    :`<tr><td colspan="${COLS.length}" class="empty mut">${ROWS.length?'No students match.':'No students yet. They appear once they play on the student page.'}</td></tr>`;
+    :`<tr><td colspan="${COLS.length}" class="empty mut">${ROWS.length?'No students match for '+YEAR+'.':'No students yet. They appear once they play on the student page.'}</td></tr>`;
   window._shown=list; $('count').textContent=list.length+' student'+(list.length==1?'':'s'); selBar();
   $('stamp').textContent=new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
 }
@@ -311,22 +390,101 @@ function downloadCSV(){
   const list=shown(), head=['Student','Class','Maths correct','Questions','Percent','Best streak','Games played',...GAMES.map(g=>g[2]+' best'),'Minutes played','Last played'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const rows=list.map(x=>[x.name,x.class,x.ok,x.n,x.n?Math.round(100*x.pct):'',x.bestStreak||0,x.gp,...GAMES.map(g=>(x.games&&x.games[g[0]])?x.games[g[0]].best:''),x.mins,x.last?new Date(x.last).toISOString().slice(0,16).replace('T',' '):'']);
-  const csv='﻿'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); const c=$('cls').value;
-  a.download='Maths_Arcade_results_'+(c==='all'?'all_classes':c.replace(/\s+/g,'_'))+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+  saveCSV([head,...rows],'Maths_Arcade_results_'+(($('cls').value==='all')?'all_classes':$('cls').value.replace(/\s+/g,'_')));
 }
-const tutSeen=()=>{ try{ return localStorage.getItem('ma_tut')==='1'; }catch(e){ return true; } };
-function tutShow(){ try{ localStorage.setItem('ma_tut','1'); }catch(e){}
+function saveCSV(rows,name){ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name+'.csv'; document.body.appendChild(a); a.click(); a.remove(); }
+
+/* ================= topic graphs & report ================= */
+let AN={rows:[],picked:new Set(),per:'all',cls:'all',yr:YEAR,topics:[],tick:{}};
+const pad=n=>String(n).padStart(2,'0'), ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const splitKey=k=>{ const i=k.indexOf(' > '); return i<0?['Other',k]:[k.slice(0,i),k.slice(i+3)]; };
+function anOpen(){
+  $('anCls').innerHTML=$('cls').innerHTML; $('anCls').value=$('cls').value;
+  $('anYr').innerHTML=YEARS.map(y=>`<option value="${y}">Year ${y}</option>`).join(''); $('anYr').value=YEAR;
+  $('an').classList.remove('hidden'); AN.picked=new Set(); AN.first=true; anLoad();
+}
+function anClose(){ $('an').classList.add('hidden'); document.body.classList.remove('rep-print'); }
+async function anLoad(){
+  const cls=$('anCls').value, yr=+$('anYr').value, per=$('anPer').value; AN.cls=cls; AN.yr=yr; AN.per=per;
+  $('anStat').textContent='⏳ Loading…'; $('anRep').innerHTML='';
+  let from=null,to=null; const now=new Date();
+  if(per==='today'){ from=to=ymd(now); } else if(per==='7'){ const d=new Date(now); d.setDate(d.getDate()-6); from=ymd(d); to=ymd(now); }
+  if(per!=='all'&&now.getFullYear()!==yr){ AN.rows=[]; AN.topics=[]; $('anStat').textContent=''; anPick(); $('anRep').innerHTML=`<div class="emp">“${per==='today'?'Today':'The last 7 days'}” is in ${now.getFullYear()}, so there is nothing to show for ${yr}. Choose “All results this year” or change the year.</div>`; return; }
+  let r; try{ r=await rpc('ma_teacher_topics',{p_teacher:CODE,p_class:cls==='all'?null:cls,p_from:from,p_to:to}); }catch(e){ $('anStat').innerHTML='<span class="neg">Could not reach the internet.</span>'; return; }
+  if(!r||r.status!=='ok'){ $('anStat').innerHTML='<span class="neg">'+(r&&r.status==='not_set_up'?'The topic report is not switched on yet.':'That did not work. Try Refresh.')+'</span>'; return; }
+  const yrOK=new Set(ROWS.filter(x=>x.yr===yr).map(x=>x.uid));
+  AN.rows=(r.rows||[]).map(s=>({uid:s.class+'|'+s.key,name:s.name,class:s.class,topics:s.topics||{}}))
+    .filter(s=>per!=='all'||yrOK.has(s.uid)).sort((a,b)=>a.class.localeCompare(b.class,'en',{numeric:true})||a.name.localeCompare(b.name));
+  const tp={}; AN.rows.forEach(s=>Object.entries(s.topics).forEach(([k,v])=>{ const o=tp[k]||(tp[k]={k,ok:0,n:0}); o.ok+=+v[0]||0; o.n+=+v[1]||0; }));
+  AN.topics=Object.values(tp).filter(t=>t.n>0).sort((a,b)=>a.k.localeCompare(b.k));
+  const keep=new Set(AN.topics.map(t=>t.k));
+  AN.picked=AN.first?new Set(keep):new Set([...AN.picked].filter(k=>keep.has(k))); AN.first=false;
+  $('anStat').textContent=AN.rows.length+' student'+(AN.rows.length==1?'':'s');
+  anPick(); anDraw();
+}
+function anPick(){
+  const g={}; AN.topics.forEach(t=>{ const [s,n]=splitKey(t.k); (g[s]=g[s]||[]).push({...t,name:n}); });
+  const strands=Object.keys(g).sort();
+  if(!strands.length){ $('anPick').innerHTML='<div class="mut">No maths results to choose from for this class and time.</div>'; return; }
+  $('anPick').innerHTML=`<h3>🎯 Choose topics <button class="mini" onclick="anAll(true)">Tick all</button><button class="mini" onclick="anAll(false)">Clear all</button><span class="mut" style="font-weight:400;font-size:14px">Tick a strand to choose all its topics, or tick topics one at a time. You can choose several.</span></h3>
+   <div class="strands">${strands.map((s,i)=>{ const ts=g[s], on=ts.filter(t=>AN.picked.has(t.k)).length;
+     return `<div class="strand"><label class="chk"><input type="checkbox" ${on==ts.length?'checked':''} data-strand="${i}" onchange="anStrand(${i},this.checked)"> ${esc(s)} <small class="mut">(${on}/${ts.length})</small></label>
+      <div class="tp">${ts.map(t=>`<label class="chk"><input type="checkbox" ${AN.picked.has(t.k)?'checked':''} onchange="anTopic(${i},${ts.indexOf(t)},this.checked)"> <span>${esc(t.name)} <small>(${t.n} q)</small></span></label>`).join('')}</div></div>`}).join('')}</div>`;
+  AN.groups=strands.map(s=>g[s]);
+}
+function anStrand(i,on){ AN.groups[i].forEach(t=>on?AN.picked.add(t.k):AN.picked.delete(t.k)); anPick(); anDraw(); }
+function anTopic(i,j,on){ const t=AN.groups[i][j]; on?AN.picked.add(t.k):AN.picked.delete(t.k); anPick(); anDraw(); }
+function anAll(on){ AN.picked=on?new Set(AN.topics.map(t=>t.k)):new Set(); anPick(); anDraw(); }
+const pc=(ok,n)=>n?Math.round(100*ok/n):null;
+const hb=(lab,ok,n,cls)=>{ const p=pc(ok,n); return `<div class="hb ${p==null?'':p<50?'low':p<75?'mid':''} ${cls||''}"><div class="lab" title="${esc(lab)}">${esc(lab)}</div><div class="tr"><i style="width:${p||0}%"></i></div><div class="val">${p==null?'–':p+'%'} <span style="color:#777">(${ok}/${n})</span></div></div>`; };
+const tint=p=>p==null?'':p<50?'r':p<75?'m':'g';
+function anSel(s){ let ok=0,n=0; AN.picked.forEach(k=>{ const v=s.topics[k]; if(v){ ok+=+v[0]||0; n+=+v[1]||0; } }); return {ok,n}; }
+function anTitle(){ const per=AN.per==='today'?'Today':AN.per==='7'?'Last 7 days':'All results in '+AN.yr; return `${AN.cls==='all'?'All classes':AN.cls} · ${per} · Year ${AN.yr}`; }
+function anDraw(){
+  const rep=$('anRep'); const picked=AN.topics.filter(t=>AN.picked.has(t.k));
+  if(!AN.topics.length){ rep.innerHTML=`<div class="emp">No maths results recorded for this class ${AN.per==='all'?'this year':'in this time'}.${AN.per!=='all'?'<br><small>Daily results are only recorded from the day daily tracking was switched on.</small>':''}</div>`; return; }
+  if(!picked.length){ rep.innerHTML='<div class="emp">Tick at least one topic above.</div>'; return; }
+  const strandsPicked=[...new Set(picked.map(t=>splitKey(t.k)[0]))];
+  const stu=AN.rows.map(s=>({...s,...anSel(s)})).filter(s=>s.n>0);
+  const cOk=stu.reduce((a,s)=>a+s.ok,0), cN=stu.reduce((a,s)=>a+s.n,0);
+  let h=`<h1>Maths results: ${esc(anTitle())}</h1><div class="sub">${picked.length} topic${picked.length==1?'':'s'} chosen${strandsPicked.length?' · '+strandsPicked.map(esc).join(', '):''} · ${stu.length} student${stu.length==1?'':'s'} answered · printed ${new Date().toLocaleDateString('en-AU')}</div>`;
+  /* 1 class graph by topic */
+  h+=`<h2>Class results by topic</h2>`+hb('Whole class (all chosen topics)',cOk,cN,'tot');
+  picked.forEach(t=>{ let ok=0,n=0; AN.rows.forEach(s=>{ const v=s.topics[t.k]; if(v){ ok+=+v[0]||0; n+=+v[1]||0; } }); h+=hb(splitKey(t.k)[1]+(strandsPicked.length>1?'  ['+splitKey(t.k)[0]+']':''),ok,n); });
+  /* 2 student graph, combined */
+  h+=`<h2>Each student: all chosen topics together</h2>`+(stu.length?[...stu].sort((a,b)=>(b.ok/b.n)-(a.ok/a.n)).map(s=>hb(s.name+(AN.cls==='all'?' ('+s.class+')':''),s.ok,s.n)).join(''):'<div class="emp">No students answered these topics.</div>');
+  /* 3 individual students per topic */
+  h+=`<h2>Individual students by topic</h2><div class="cards">`+stu.map(s=>`<div class="card"><h3><span>${esc(s.name)}${AN.cls==='all'?' <small style="color:#666">('+esc(s.class)+')</small>':''}</span><span>${pc(s.ok,s.n)}%</span></h3>`+
+    picked.map(t=>{ const v=s.topics[t.k]; return v&&+v[1]?hb(splitKey(t.k)[1],+v[0]||0,+v[1]||0):''; }).join('')+`</div>`).join('')+`</div>`;
+  /* 4 table */
+  const byStrand=picked.length>10, cols=byStrand?strandsPicked.map(s=>({l:s,keys:picked.filter(t=>splitKey(t.k)[0]===s).map(t=>t.k)})):picked.map(t=>({l:splitKey(t.k)[1]+(strandsPicked.length>1?' ['+splitKey(t.k)[0]+']':''),keys:[t.k]}));
+  const cell=(s,keys)=>{ let ok=0,n=0; keys.forEach(k=>{ const v=s.topics[k]; if(v){ ok+=+v[0]||0; n+=+v[1]||0; } }); return {ok,n,p:pc(ok,n)}; };
+  h+=`<h2>Results table${byStrand?' (by strand)':''}</h2><div style="overflow-x:auto"><table><thead><tr><th>Student</th>${AN.cls==='all'?'<th>Class</th>':''}<th>Overall</th>${cols.map(c=>`<th>${esc(c.l)}</th>`).join('')}</tr></thead><tbody>`+
+   stu.map(s=>`<tr><td><b>${esc(s.name)}</b></td>${AN.cls==='all'?`<td>${esc(s.class)}</td>`:''}<td class="${tint(pc(s.ok,s.n))}">${s.ok}/${s.n} (${pc(s.ok,s.n)}%)</td>${cols.map(c=>{ const x=cell(s,c.keys); return `<td class="${tint(x.p)}">${x.n?x.ok+'/'+x.n+' ('+x.p+'%)':'–'}</td>`; }).join('')}</tr>`).join('')+
+   `<tr><td><b>Class</b></td>${AN.cls==='all'?'<td></td>':''}<td class="${tint(pc(cOk,cN))}"><b>${cOk}/${cN} (${pc(cOk,cN)}%)</b></td>${cols.map(c=>{ let ok=0,n=0; stu.forEach(s=>{ const x=cell(s,c.keys); ok+=x.ok; n+=x.n; }); return `<td class="${tint(pc(ok,n))}"><b>${n?ok+'/'+n+' ('+pc(ok,n)+'%)':'–'}</b></td>`; }).join('')}</tr></tbody></table></div>`;
+  h+=`<div class="sub" style="margin-top:10px">Green 75%+ · Orange 50–74% · Red under 50%. Percent = questions answered correctly the first time.</div>`;
+  rep.innerHTML=h; AN._cols=cols; AN._stu=stu; AN._cell=cell;
+}
+function anPrint(){ document.body.classList.add('rep-print'); const done=()=>{ document.body.classList.remove('rep-print'); removeEventListener('afterprint',done); }; addEventListener('afterprint',done); setTimeout(()=>window.print(),50); }
+function anCSV(){ if(!AN._stu||!AN._stu.length){ return; }
+  const rows=[['Student','Class','Overall ok','Overall questions','Overall %',...[].concat(...AN._cols.map(c=>[c.l+' ok',c.l+' questions',c.l+' %']))]];
+  AN._stu.forEach(s=>rows.push([s.name,s.class,s.ok,s.n,pc(s.ok,s.n),...[].concat(...AN._cols.map(c=>{ const x=AN._cell(s,c.keys); return [x.ok,x.n,x.p==null?'':x.p]; }))]));
+  saveCSV(rows,'Maths_Arcade_topic_results_'+(AN.cls==='all'?'all_classes':AN.cls.replace(/\s+/g,'_'))+'_'+AN.per); }
+
+const tutSeen=()=>{ try{ return localStorage.getItem('ma_tut2')==='1'; }catch(e){ return true; } };
+function tutShow(){ try{ localStorage.setItem('ma_tut2','1'); }catch(e){}
   openBox(`<div class="tut"><h2>❓ How to use this page</h2><ol>
-   <li><span>Use the <b>Class</b> drop-down at the top to see <b>just your class</b>. Choose <b>All classes</b> to see everyone.</span></li>
+   <li><span>Use the <b>Year</b> drop-down (it starts on <b>2027</b>; 2026 and 2028 are there too) and the <b>Class</b> drop-down to see <b>just your class</b>. Choose <b>All classes</b> to see everyone.</span></li>
    <li><span><b>Maths correct</b> shows how many questions each student got right first time. Press <b>🔍</b> to see their results <b>topic by topic</b>.</span></li>
+   <li><span>Press <b>📈 Topic graphs &amp; report</b> to choose <b>today only, the last 7 days, or everything</b>, tick <b>one or more topics or strands</b>, and get graphs for the <b>class</b> and for <b>each student</b>, plus a results table. Use <b>🖨️ Print / Save as PDF</b> to print it or save it as a PDF.</span></li>
    <li><span>Click a column heading to <b>sort</b>. Use the search box to find a student by name.</span></li>
    <li><span>To take names off the list: <b>click the students' names</b>, press <b>🗑️ Remove</b>, then choose <b>Remove from results</b> (the scores are kept).</span></li>
    <li><span>Use <b>⬇️ Download spreadsheet</b> to save the class you are looking at, or <b>🖨️ Print</b>.</span></li>
-   <li><span>Students show up once they play with their <b>name and class</b>. If a student picked the wrong class, ask them to play again with the right one and remove the old name.</span></li>
    <li><span>The page <b>locks itself</b> after 30 minutes. Press <b>🔒 Lock</b> when you walk away.</span></li></ol>
    <button class="btn green" onclick="closeAsk()" style="width:100%;margin-top:12px">Got it</button></div>`,true); }
-addEventListener('keydown',e=>{ if(e.key==='Escape') closeAsk(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAsk(); } });
 </script>
 </body>
 </html>

@@ -11,26 +11,36 @@
 :root{--bg1:#0d0f2b;--bg2:#25104a;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--txt:#f4f2ff;--mut:#b8b2d9;
   --gold:#ffd23f;--green:#2bd97c;--red:#ff5470;--pink:#ff4fa3;--cyan:#29d3ff}
 *{box-sizing:border-box}
-html{background:#14102e;overflow-x:hidden}
+html{background:#0b1324;overflow-x:hidden}
 html,body{margin:0;min-height:100%}
-body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--txt);
-  background:radial-gradient(1200px 600px at 10% -10%,#3b1d7a 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0e4a6e 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--txt);background:transparent;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 input{font-family:inherit}
 .hidden{display:none!important}
+/* buttons copied from the student page */
 .btn{background:linear-gradient(180deg,#7b5cff,#5a3be0);padding:10px 18px;border-radius:14px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #3a2399,0 8px 20px rgba(0,0,0,.3);transition:transform .12s,filter .15s}
 .btn:hover{filter:brightness(1.12);transform:translateY(-2px)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2399}
-.btn.gold{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2500;box-shadow:0 4px 0 #b37400,0 8px 20px rgba(0,0,0,.3)}
-.btn.green{background:linear-gradient(180deg,#4cf09a,#17b863);color:#04331a;box-shadow:0 4px 0 #0c7a40,0 8px 20px rgba(0,0,0,.3)}
+.btn.ghost{background:rgba(30,27,75,.75);box-shadow:none;border:1px solid var(--line)}
+.btn.big{font-size:22px;padding:14px 28px;border-radius:18px;font-weight:800;letter-spacing:.5px}
+/* green PLAY-style button (Instructions, Enter) */
+.btn.play{background:linear-gradient(135deg,#22c55e,#059669);border:3px solid rgba(220,252,231,.9);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:0 5px 0 #065f46,0 0 22px rgba(34,197,94,.55),0 8px 20px rgba(0,0,0,.3);animation:playGlow 2.4s ease-in-out infinite alternate}
+.btn.play:active{box-shadow:0 1px 0 #065f46}
+@keyframes playGlow{to{box-shadow:0 5px 0 #065f46,0 0 34px rgba(74,222,128,.85),0 8px 20px rgba(0,0,0,.3)}}
+/* game drop-down look (Class results) */
+.btn.drop{color:#fff;border:3px solid transparent;border-radius:16px;box-shadow:0 0 18px rgba(168,85,247,.5);
+  background:linear-gradient(135deg,#1e0b4b,#3b0764 55%,#4a044e) padding-box,linear-gradient(100deg,#22d3ee,#a855f7,#ec4899,#facc15,#22d3ee) border-box;background-size:100% 100%,600px 100%;background-repeat:no-repeat,repeat;animation:gsb 5s linear infinite}
+@keyframes gsb{to{background-position:0 0,600px 0}}
+/* teacher login: blue */
+.btn.login{background:linear-gradient(135deg,#38bdf8,#2563eb);border:3px solid rgba(219,234,254,.9);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:0 5px 0 #1e3a8a,0 0 22px rgba(56,189,248,.5),0 8px 20px rgba(0,0,0,.3)}
+.btn.login:active{box-shadow:0 1px 0 #1e3a8a}
 .btn.pink{background:linear-gradient(180deg,#ff7ac0,#e0338a);box-shadow:0 4px 0 #8f1c5a,0 8px 20px rgba(0,0,0,.3)}
-.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
-.btn.big{font-size:22px;padding:14px 28px;border-radius:18px}
+.btn.gold{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2500;box-shadow:0 4px 0 #b37400,0 8px 20px rgba(0,0,0,.3)}
 #startScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden;padding:16px 0}
 .logo{font-size:clamp(34px,min(6vw,7.5vh),76px);font-weight:700;letter-spacing:2px;line-height:.9;text-align:center;
   background:linear-gradient(90deg,var(--gold),#ff8a3d,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:logoPulse 3s ease-in-out infinite;z-index:2}
 @keyframes logoPulse{50%{transform:scale(1.04) rotate(-1deg)}}
-.tagline{font-size:clamp(15px,2.4vh,20px);color:var(--mut);margin:6px 0 clamp(8px,2vh,18px);text-align:center;z-index:2}
-.startBox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vh,24px) 24px;width:min(480px,92vw);backdrop-filter:blur(8px);z-index:2}
+.tagline{font-size:clamp(15px,2.4vh,20px);color:#e6e1ff;margin:6px 0 clamp(8px,2vh,18px);text-align:center;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.startBox{background:rgba(20,16,46,.72);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vh,24px) 24px;width:min(480px,92vw);backdrop-filter:blur(10px);z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.4)}
 .startBox h3{margin:0 0 clamp(6px,1.2vh,12px)}
 .startBox input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt);font-size:18px;margin:8px 0}
 .tItem{margin:0 0 clamp(8px,1.4vh,14px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line)}
@@ -38,24 +48,22 @@ input{font-family:inherit}
 .tItem .btn{display:block;width:100%;text-align:center;text-decoration:none;margin-bottom:6px;padding-top:clamp(8px,1.4vh,14px);padding-bottom:clamp(8px,1.4vh,14px)}
 .tItem .mut{font-size:clamp(13px,1.9vh,14px);line-height:1.35}
 .mut{color:var(--mut)} .neg{color:var(--red)}
-.floaty{position:absolute;font-size:40px;opacity:.25;animation:floaty 12s linear infinite;z-index:0}
-@keyframes floaty{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
 .modeBtn small{display:block;font-weight:400;font-size:14px;margin-top:2px;opacity:.9}
+@media(prefers-reduced-motion:reduce){.btn.play,.btn.drop,.logo{animation:none}}
 </style>
 </head>
 <body>
 <div id="startScreen">
-  <div id="floaties"></div>
   <div class="logo">MATHS<br>ARCADE</div>
   <div class="tagline">Answer 🧮 · Unlock 🎮 · Level up 🏆</div>
 
   <div class="startBox" id="teacherHome">
     <h3>🎓 Teacher</h3>
-    <div class="tItem"><button class="btn big" onclick="MAGuide.open(true)">📖 Instructions</button>
+    <div class="tItem"><button class="btn play big" onclick="MAGuide.open(true)">📖 Instructions</button>
       <div class="mut">Show these to the class <b>before they start playing</b>, so everyone knows how the arcade works.</div></div>
-    <div class="tItem"><button class="btn green big" onclick="showLogin()">🎓 Teacher login</button>
+    <div class="tItem"><button class="btn login big" onclick="showLogin()">🎓 Teacher login</button>
       <div class="mut">Type the teacher code, then choose to play <b>maths only</b>, <b>games only</b> or <b>both</b>. Teacher play is never saved.</div></div>
-    <div class="tItem"><a class="btn gold big" href="results.html">📊 See class results</a>
+    <div class="tItem"><a class="btn drop big" href="results.html">📊 See class results</a>
       <div class="mut">Type the teacher code to <b>track your students' progress</b>. Use the <b>Class</b> drop-down to see just your class.</div></div>
     <a class="btn ghost" id="stuLink" href="#" style="display:block;width:100%;margin-top:clamp(8px,1.6vh,14px);text-align:center;text-decoration:none;color:inherit" title="See the page your students see">👩‍🎓 Go to the student page</a>
   </div>
@@ -66,7 +74,7 @@ input{font-family:inherit}
     <input id="tCode" type="password" placeholder="Teacher code" maxlength="30" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')teacherLogin()">
     <div id="tErr" class="neg" style="min-height:22px"></div>
     <div style="display:flex;gap:10px">
-      <button class="btn green" id="tGo" style="flex:1" onclick="teacherLogin()">▶ Enter</button>
+      <button class="btn play" id="tGo" style="flex:1" onclick="teacherLogin()">▶ Enter</button>
       <button class="btn ghost" onclick="showHome()">Back</button>
     </div>
   </div>
@@ -80,6 +88,7 @@ input{font-family:inherit}
   </div>
 </div>
 
+<script src="bg.js"></script>
 <script src="guide.js"></script>
 <script>
 const CLOUD_URL='https://moftyrfbtfbgaacdlnva.supabase.co';
@@ -87,7 +96,6 @@ const CLOUD_KEY='sb_publishable_9m0M7q1wKwLsL9Xkf3ouKw_tg19KwLa';
 const STUDENT_URL='https://cnind.github.io/maths-arcade/';
 const $=id=>document.getElementById(id);
 $('stuLink').href=STUDENT_URL;
-$('floaties').innerHTML=['➕','➖','✖️','➗','🧮','📐','🎮','👾','🐍','🍄','🧱','🏆'].map((e,i)=>`<div class="floaty" style="left:${(i*8.3+3)%100}%;animation-delay:-${i*1.1}s;animation-duration:${10+i%5*2}s">${e}</div>`).join('');
 const show=id=>['teacherHome','loginBox','modeBox'].forEach(b=>$(b).classList.toggle('hidden',b!==id));
 function showHome(){ show('teacherHome'); }
 function showLogin(){ let ok=false; try{ ok=!!sessionStorage.getItem('ma_code'); }catch(e){} if(ok){ show('modeBox'); return; } show('loginBox'); $('tCode').value=''; $('tErr').textContent=''; $('tCode').focus(); }
